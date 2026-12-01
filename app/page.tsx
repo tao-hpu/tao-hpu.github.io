@@ -165,6 +165,17 @@ export default function Home() {
             </header>
             <div className="news-list">
               <div className="news-item">
+                <time className="news-date" dateTime="2026-12">2026.12</time>
+                <p className="news-body">
+                  <span className="news-dot news-dot-research"></span>
+                  <a href="/images/posters/novelty-audit-neurips2026.jpg" target="_blank" rel="noopener noreferrer">
+                    Poster
+                  </a>{' '}
+                  for Recombination or Discovery? at the <strong>NeurIPS&nbsp;2026 Workshop on AI for
+                  Meta-Science</strong> (Paris, 13 December; non-archival).
+                </p>
+              </div>
+              <div className="news-item">
                 <time className="news-date" dateTime="2026-11">2026.11</time>
                 <p className="news-body">
                   <span className="news-dot news-dot-research"></span>
