@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Band-level dispersion from the paper's matched Qwen2.5-7B base-vs-instruct
@@ -44,17 +45,10 @@ export default function AlignmentAmplifier() {
           return (
             <div className="mem-bar-row" key={b.label}>
               <span className="mem-bar-label">{b.label}</span>
-              <span className="mem-bar-track pc-amp-track">
-                <span className="pc-amp-ghost" style={{ width: `${(b.base / MAX) * 80}%` }} />
-                <span
-                  className="mem-bar mem-bar-chunks pc-amp-bar"
-                  style={{ width: `${(v / MAX) * 80}%` }}
-                />
-                <span className="mem-bar-value">
-                  {v.toFixed(3)}
-                  {aligned && <em className="pc-amp-fold"> ÷{b.fold}</em>}
-                </span>
-              </span>
+              <FigureBar kind="chunks" fraction={v / MAX} reference={b.base / MAX} slow>
+                {v.toFixed(3)}
+                {aligned && <em className="pc-amp-fold"> ÷{b.fold}</em>}
+              </FigureBar>
             </div>
           )
         })}

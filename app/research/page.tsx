@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import PublicationsJsonLd from '@/components/PublicationsJsonLd'
+import SectionHeader from '@/components/SectionHeader'
 import { SITE_URL } from '@/lib/site'
-import BibtexToggle from './BibtexToggle'
 import PublicationList from './PublicationList'
 import { academicService } from './publications'
 
@@ -24,34 +24,25 @@ export default function ResearchPage() {
   return (
     <div className="subpage research-page">
       <main className="page-research" id="main">
-        <section className="hero hero-solo">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <strong>
-                <span className="word-fade underline" style={{ '--i': 0 } as React.CSSProperties}>
-                  Research.
-                </span>
-              </strong>
-            </h1>
-            <p className="hero-description fade-in" style={{ animationDelay: '0.6s' }}>
-              <strong>Retrieval-augmented generation</strong>, <strong>LLM long-term memory</strong>,
-              and <strong>when agents should intervene</strong>: formalizing production practice into
-              reproducible research. MS in Artificial Intelligence, Hawaii Pacific University (2026);
-              incoming Doctor of Artificial Intelligence student, Golden Gate University (January 2027).
-            </p>
-          </div>
-        </section>
+        <SectionHeader
+          title="Research"
+          links={[
+            { href: '#publications', label: 'Publications & patents' },
+            { href: '#service', label: 'Academic service' },
+          ]}
+        >
+          I study how language models store and retrieve information, and when an AI
+          assistant should intervene.
+        </SectionHeader>
 
         <section className="publications-section" id="publications">
-          <h2 className="section-title-small fade-on-scroll">Publications &amp; Patents</h2>
-          <div className="fade-on-scroll">
-            <PublicationList />
-          </div>
+          <h2 className="section-title-small">Publications &amp; patents</h2>
+          <PublicationList />
         </section>
 
         <section className="publications-section" id="service">
-          <h2 className="section-title-small fade-on-scroll">Academic Service</h2>
-          <div className="publication-simple-list fade-on-scroll">
+          <h2 className="section-title-small">Academic service</h2>
+          <div className="publication-simple-list">
             {academicService.map((s) => (
               <div className="publication-simple-item" key={s.id}>
                 <div className="publication-simple-meta">
@@ -74,7 +65,6 @@ export default function ResearchPage() {
           </div>
         </section>
       </main>
-      <BibtexToggle />
       <PublicationsJsonLd />
     </div>
   )

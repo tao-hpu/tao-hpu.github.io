@@ -2,48 +2,33 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-type TocItem = {
-  id: string
-  text: string
-  level: number
-}
+type TocItem = { id: string; text: string; sub: boolean }
 
-/**
- * 二级标题少于这个数量就不出目录。2026-11 起所有文章都出目录（与 fim.ai
- * 文章一致），现有文章最少 4 个二级标题；这条线只挡掉一两个标题的短文，
- * 那种目录只有一两项，不起导航作用。
- */
 const MIN_HEADINGS = 3
 
-/**
- * 文章目录。标题与 id 都由 rehype-slug 在编译期生成，这里直接从渲染好的
- * DOM 里读，不另算一份 slug，省掉两边对不上的可能。宽屏为侧边目录，
- * 窄屏为正文前的折叠目录。
- */
 export default function ArticleToc() {
   const [items, setItems] = useState<TocItem[]>([])
   const [activeId, setActiveId] = useState('')
+  const desktop = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    // Read the IDs assigned by rehype-slug, including punctuation and repeated headings.
     const headings = Array.from(
-      document.querySelectorAll<HTMLElement>('.article-prose h2, .article-prose h3')
-    ).filter((el) => el.id)
-
+      document.querySelectorAll<HTMLElement>('.article-prose h2[id], .article-prose h3[id]')
+    )
     if (headings.filter((el) => el.tagName === 'H2').length < MIN_HEADINGS) return
 
-    setItems(
-      headings.map((el) => ({
-        id: el.id,
-        text: el.textContent ?? '',
-        level: el.tagName === 'H3' ? 3 : 2,
-      }))
-    )
-    setActiveId(headings[0].id)
+    const citation = document.getElementById('cite-note')
+    if (citation) headings.push(citation)
+    setItems(headings.map((el) => ({
+      id: el.id,
+      text: el.textContent ?? '',
+      sub: el.tagName === 'H3',
+    })))
 
-    // 判定线取视口上四分之一处：取最后一个越过判定线的标题
     const update = () => {
-      const line = window.innerHeight * 0.25
-      let current = headings[0].id
+      const line = Math.max(110, window.innerHeight * 0.22)
+      let current = ''
       for (const el of headings) {
         if (el.getBoundingClientRect().top > line) break
         current = el.id
@@ -60,60 +45,50 @@ export default function ArticleToc() {
     }
   }, [])
 
-  // 宽屏目录是 position: fixed，滚到页尾会压在页脚上。页脚顶端进入目录范围后，
-  // 把目录整体上移同样的距离，效果等同于目录随正文末尾一起滚走。
-  const navRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    const nav = navRef.current
-    const footer = document.querySelector('footer')
-    if (!nav || !footer) return
-
-    const GAP = 48
-    const place = () => {
-      if (getComputedStyle(nav).position !== 'fixed') {
-        nav.style.transform = ''
-        return
-      }
-      nav.style.transform = ''
-      const overlap = nav.getBoundingClientRect().bottom + GAP - footer.getBoundingClientRect().top
-      if (overlap > 0) nav.style.transform = `translateY(${-overlap}px)`
+    // Follow long outlines without scrolling the article or moving keyboard focus.
+    const list = desktop.current
+    if (!list || !list.clientHeight) return
+    const current = list.querySelector<HTMLElement>('[aria-current]')
+    if (!current) {
+      list.scrollTop = 0
+      return
     }
+    const top = current.offsetTop
+    const bottom = top + current.offsetHeight
+    if (top < list.scrollTop) list.scrollTop = top
+    if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight
+  }, [activeId, items])
 
-    place()
-    window.addEventListener('scroll', place, { passive: true })
-    window.addEventListener('resize', place)
-    return () => {
-      window.removeEventListener('scroll', place)
-      window.removeEventListener('resize', place)
-    }
-  }, [items])
+  if (!items.length) return null
 
-  if (items.length === 0) return null
+  const outline = (
+    <ul>
+      {items.map(({ id, text, sub }) => (
+        <li key={id} className={sub ? 'article-toc-sub' : undefined}>
+          <a href={`#${id}`} aria-current={activeId === id ? 'location' : undefined}>
+            {text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
-    <nav ref={navRef} className="article-toc" aria-label="On this page">
-      <details className="article-toc-mobile">
+    <nav className="article-toc" aria-label="On this page">
+      <details
+        className="article-toc-mobile"
+        onClick={(event) => {
+          if ((event.target as Element).closest('a')) event.currentTarget.open = false
+        }}
+      >
         <summary>On this page</summary>
-        <ul>
-          {items.map((item) => (
-            <li key={item.id} className={item.level === 3 ? 'article-toc-sub' : undefined}>
-              <a href={`#${item.id}`}>{item.text}</a>
-            </li>
-          ))}
-        </ul>
+        {outline}
       </details>
-      <ul className="article-toc-desktop">
-        {items.map((item) => (
-          <li
-            key={item.id}
-            className={`article-toc-item${item.level === 3 ? ' article-toc-sub' : ''}${
-              activeId === item.id ? ' is-active' : ''
-            }`}
-          >
-            <a href={`#${item.id}`}>{item.text}</a>
-          </li>
-        ))}
-      </ul>
+      <div className="article-toc-desktop">
+        <p>On this page</p>
+        <div className="article-toc-scroll" ref={desktop}>{outline}</div>
+      </div>
     </nav>
   )
 }

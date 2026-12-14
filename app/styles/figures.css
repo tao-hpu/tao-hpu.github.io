@@ -1,42 +1,53 @@
 /* 文章内交互图表: BenchmarkExplorer / LossyExtraction / PreferenceCentroid / AlignmentAmplifier / SpecificityLadder / LineageTimeline / InterventionGate / CostFragments / BenchmarkGap / ComplexityGap / DeferenceLoop；以及视频嵌入 VideoEmbed。 */
 
-/* Interactive figures shared frame */
+/* Figures share the text column. Let the controls and chart define the grouping. */
 .mem-explorer,
-.lossy-demo {
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    background: var(--color-surface);
-    font-family: var(--font-sans);
+.lossy-demo,
+.pc-scatter {
+    border-block: 1px solid var(--color-border);
+    padding: 1.25rem 0;
+    background: var(--color-background);
+    font: 0.9375rem/1.55 var(--font-sans);
 }
 
-/* Benchmark explorer */
+.article-prose > figure {
+    margin-block: 2rem;
+}
+
+.article-prose > figure > figcaption {
+    padding-top: 0.875rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.84375rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.article-prose > figure > :last-child {
+    margin-bottom: 0;
+}
+
 .mem-explorer-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0 1.25rem;
+    border-bottom: 1px solid var(--color-border);
 }
 
 .mem-tab {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: none;
+    font: 500 0.875rem/1.4 var(--font-sans);
+    padding-block: 0.625rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
     color: var(--color-muted);
     cursor: pointer;
-    transition: all 0.15s ease;
 }
 
-.mem-tab:hover {
-    color: var(--color-text);
-}
-
+.mem-tab:hover,
 .mem-tab.on {
-    background: var(--color-accent-ink);
+    color: var(--color-accent-ink);
     border-color: var(--color-accent);
-    color: var(--color-background);
 }
 
 .mem-explorer-note {
@@ -55,14 +66,14 @@
 
 .mem-metric {
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    padding: 0.25rem 0.6rem;
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.55rem;
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: 4px;
     background: none;
     color: var(--color-muted);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .mem-metric:hover {
@@ -70,10 +81,30 @@
 }
 
 .mem-metric.on {
-    border-color: var(--color-border);
-    background: var(--color-background);
-    color: var(--color-text);
+    background: var(--color-accent-light);
+    color: var(--color-accent-ink);
     font-weight: 600;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+    .article-prose figure button {
+        min-height: 44px;
+    }
+
+    .article-prose figure input[type="range"] {
+        min-height: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mem-explorer-tabs {
+        gap: 0 0.875rem;
+    }
+
+    .mem-tab,
+    .mem-metric {
+        font-size: 0.8125rem;
+    }
 }
 
 .mem-bar-row {
@@ -111,7 +142,39 @@
     height: 22px;
     min-width: 2px;
     border-radius: 3px;
-    transition: width 0.35s ease;
+}
+
+.mem-bar-motion {
+    display: contents;
+}
+
+.mem-bar-motion .mem-bar {
+    width: calc(80% * var(--fraction));
+}
+
+@supports (width: 1cqi) {
+    .mem-bar-window {
+        position: relative;
+        container-type: inline-size;
+        overflow: clip;
+        border-radius: 3px 0 0 3px;
+    }
+
+    /* Move the full-length fill and its value together. Cap the offset so
+       the value stays inside the track even when its label is long. */
+    .mem-bar-motion {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: inherit;
+        --end: max(2px, 80cqi * var(--fraction));
+        transform: translateX(min(var(--end) - 100cqi, 100cqi - 100%));
+        transition: transform 0.35s ease;
+    }
+
+    .mem-bar-motion .mem-bar {
+        width: 100cqi;
+    }
 }
 
 .mem-bar-chunks {
@@ -123,11 +186,11 @@
 }
 
 .mem-bar-baseline {
-    background: var(--color-border);
+    background: color-mix(in srgb, var(--color-muted) 65%, var(--color-background));
 }
 
 .mem-bar-value {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-text);
     white-space: nowrap;
@@ -340,14 +403,6 @@
 }
 
 /* Preference-centroid figures */
-.pc-scatter {
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    background: var(--color-surface);
-    font-family: var(--font-sans);
-}
-
 .pc-scatter-svg {
     display: block;
     width: 100%;
@@ -372,15 +427,47 @@
     letter-spacing: 0.03em;
 }
 
+.pc-scatter :is(.pc-tick, .pc-axis) {
+    font-size: 12px;
+}
+
 .pc-dot {
     cursor: pointer;
     stroke: var(--color-surface);
     stroke-width: 1.5;
-    transition: r 0.15s ease;
 }
 
-.pc-dot.selected {
-    stroke: var(--color-text);
+@media (max-width: 600px) {
+    .pc-scatter :is(.pc-tick, .pc-axis) {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+    .pc-scatter :is(.pc-tick, .pc-axis) {
+        font-size: 19px;
+    }
+}
+
+.pc-picker {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.pc-picker select {
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    font: 400 0.875rem var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    text-overflow: ellipsis;
 }
 
 .pc-dot-factual {
@@ -408,10 +495,26 @@
     background: color-mix(in srgb, var(--color-accent) 20%, var(--color-border));
 }
 
+/* Match the category on the plot, legend and selected prompt. */
+.pc-scatter .pc-dot-factual { --series: var(--color-accent-ink); }
+.pc-scatter .pc-dot-explain { --series: #bc8332; }
+.pc-scatter .pc-dot-judgment { --series: #468678; }
+.pc-scatter .pc-dot-advice { --series: #5587b1; }
+.pc-scatter .pc-dot-creative { --series: #9472a1; }
+
+.pc-scatter .pc-dot {
+    fill: var(--series);
+    stroke: var(--color-background);
+}
+
+.pc-scatter .mem-legend-swatch {
+    background: var(--series);
+}
+
 .pc-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.5rem 0.875rem;
     margin-top: 0.6rem;
 }
 
@@ -430,9 +533,11 @@
     margin: 0 0 0.5rem;
 }
 
-.pc-detail-prompt .lossy-fact-type {
+.pc-scatter .pc-detail-prompt .lossy-fact-type {
     color: var(--color-text);
     border-color: transparent;
+    font-family: var(--font-sans);
+    background: color-mix(in srgb, var(--series) 19%, var(--color-background));
 }
 
 .pc-detail-stats {
@@ -464,10 +569,6 @@
 }
 
 /* Alignment amplifier */
-.pc-amp-track {
-    position: relative;
-}
-
 .pc-amp-ghost {
     position: absolute;
     left: 0;
@@ -480,7 +581,7 @@
 }
 
 .pc-amp-bar {
-    transition: width 0.5s ease;
+    transition-duration: 0.5s;
 }
 
 .pc-amp-fold {
@@ -593,7 +694,7 @@
 
 .it-node.on {
     border-color: var(--color-border);
-    background: var(--color-background);
+    background: var(--color-surface);
 }
 
 .it-node-year {
@@ -680,12 +781,11 @@
 
 .it-gate-fill {
     position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
+    inset: 0;
     background: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
     border-radius: 4px 0 0 4px;
-    transition: width 0.2s ease;
+    transform-origin: left;
+    transition: transform 0.2s ease;
 }
 
 .it-gate-tau {
@@ -700,7 +800,7 @@
 .it-gate-tau em {
     position: absolute;
     top: -1.15rem;
-    left: 0.25rem;
+    right: 0.25rem;
     font-size: 0.625rem;
     font-style: normal;
     font-weight: 600;
@@ -767,7 +867,7 @@
 
 .it-frag.on {
     border-color: var(--color-border);
-    background: var(--color-background);
+    background: var(--color-surface);
 }
 
 .it-frag-dot {
@@ -884,7 +984,7 @@
 
 .it-bench-row.on {
     border-color: var(--color-border);
-    background: var(--color-background);
+    background: var(--color-surface);
 }
 
 .it-bench-row.proposed {
@@ -922,16 +1022,7 @@
     color: var(--color-border);
 }
 
-/* Video embed (VideoEmbed): same frame as the interactive figures, fixed 16:9 */
-.video-embed {
-    margin: 2rem 0;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 0.75rem;
-    background: var(--color-surface);
-    font-family: var(--font-sans);
-}
-
+/* Video embed */
 .video-embed-frame {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -1155,6 +1246,7 @@
 
 .imp-track {
     position: relative;
+    container-type: inline-size;
     height: 18px;
     border-radius: 3px;
     background: color-mix(in srgb, var(--color-border) 60%, transparent);
@@ -1162,20 +1254,29 @@
 
 .imp-fill {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset: 0;
     border-radius: 3px;
     background: var(--color-accent);
-    transition: width 0.35s ease;
+    transform-origin: left;
+    transition: transform 0.35s ease;
 }
 
 .imp-null {
     position: absolute;
     top: -4px;
     bottom: -4px;
+    left: calc(100% * var(--null-share));
     width: 0;
     margin-left: -1px;
     border-left: 2px dashed var(--color-text);
-    transition: left 0.35s ease;
+}
+
+@supports (width: 1cqi) {
+    .imp-null {
+        left: 0;
+        transform: translateX(calc(100cqi * var(--null-share)));
+        transition: transform 0.35s ease;
+    }
 }
 
 .imp-value {
@@ -1230,10 +1331,11 @@
 
 .cgep-fill {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset: 0;
     height: 100%;
     border-radius: 3px;
-    transition: width 0.35s ease;
+    transform-origin: left;
+    transition: transform 0.35s ease;
 }
 
 .cgep-fill-control {

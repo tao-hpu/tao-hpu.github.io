@@ -1,6 +1,10 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
+import { memoryAccuracy } from '@/lib/memory-accuracy'
+
+const { locomo, lme } = memoryAccuracy
 
 type Row = {
   label: string
@@ -24,8 +28,8 @@ type Benchmark = {
 const BENCHMARKS: Benchmark[] = [
   {
     key: 'locomo',
-    label: 'LoCoMo',
-    note: '10 real long conversations, 699 questions. LLM judge, binary correct/incorrect.',
+    label: locomo.label,
+    note: `10 real long conversations, ${locomo.questions} questions. LLM judge, binary correct/incorrect.`,
     defaultMetric: 'overall',
     metrics: [
       { key: 'overall', label: 'Overall' },
@@ -37,7 +41,7 @@ const BENCHMARKS: Benchmark[] = [
       {
         label: 'Verbatim chunks',
         kind: 'chunks',
-        values: { overall: 43.9, single: 35.5, temporal: 50.2, multi: 47.9 },
+        values: { overall: locomo.verbatim, single: 35.5, temporal: 50.2, multi: 47.9 },
       },
       {
         label: 'Chunks + 1-hop graph',
@@ -62,7 +66,7 @@ const BENCHMARKS: Benchmark[] = [
       {
         label: 'Artifacts + graph',
         kind: 'artifacts',
-        values: { overall: 28.0, single: 22.3, temporal: 31.2, multi: 34.4 },
+        values: { overall: locomo.artifactsWithGraph, single: 22.3, temporal: 31.2, multi: 34.4 },
       },
       {
         label: 'GraphRAG (best of 9 configs)',
@@ -73,8 +77,8 @@ const BENCHMARKS: Benchmark[] = [
   },
   {
     key: 'lme',
-    label: 'LongMemEval-S',
-    note: '500 questions over multi-session histories. Same fixed pipeline, same judge.',
+    label: lme.label,
+    note: `${lme.questions} questions over multi-session histories. Same fixed pipeline, same judge.`,
     defaultMetric: 'overall',
     metrics: [
       { key: 'overall', label: 'Overall' },
@@ -88,7 +92,7 @@ const BENCHMARKS: Benchmark[] = [
       {
         label: 'Verbatim chunks',
         kind: 'chunks',
-        values: { overall: 67.4, ie: 84.7, msr: 62.8, ku: 77.8, tr: 50.4, abs: 46.7 },
+        values: { overall: lme.verbatim, ie: 84.7, msr: 62.8, ku: 77.8, tr: 50.4, abs: 46.7 },
       },
       {
         label: 'RAG + rerank (baseline)',
@@ -108,7 +112,7 @@ const BENCHMARKS: Benchmark[] = [
       {
         label: 'Artifacts + graph',
         kind: 'artifacts',
-        values: { overall: 45.4, ie: 50.7, msr: 34.7, ku: 69.4, tr: 36.2, abs: 43.3 },
+        values: { overall: lme.artifactsWithGraph, ie: 50.7, msr: 34.7, ku: 69.4, tr: 36.2, abs: 43.3 },
       },
     ],
   },
@@ -165,13 +169,12 @@ export default function MemoryBenchmarkExplorer() {
 
   return (
     <figure className="mem-explorer">
-      <div className="mem-explorer-tabs" role="tablist" aria-label="Benchmark">
+      <div className="mem-explorer-tabs" role="group" aria-label="Benchmark">
         {BENCHMARKS.map((b) => (
           <button
             key={b.key}
             type="button"
-            role="tab"
-            aria-selected={b.key === benchKey}
+            aria-pressed={b.key === benchKey}
             className={`mem-tab${b.key === benchKey ? ' on' : ''}`}
             onClick={() => setBenchKey(b.key)}
           >
@@ -182,11 +185,12 @@ export default function MemoryBenchmarkExplorer() {
 
       <p className="mem-explorer-note">{bench.note}</p>
 
-      <div className="mem-explorer-metrics">
+      <div className="mem-explorer-metrics" role="group" aria-label="Metric">
         {bench.metrics.map((m) => (
           <button
             key={m.key}
             type="button"
+            aria-pressed={m.key === metric}
             className={`mem-metric${m.key === metric ? ' on' : ''}`}
             onClick={() => setMetricByBench((s) => ({ ...s, [benchKey]: m.key }))}
           >
@@ -201,19 +205,13 @@ export default function MemoryBenchmarkExplorer() {
           return (
             <div className="mem-bar-row" key={r.label}>
               <span className="mem-bar-label">{r.label}</span>
-              <span className="mem-bar-track">
-                {v === null ? (
-                  <span className="mem-bar-na">not reported</span>
-                ) : (
-                  <>
-                    <span
-                      className={`mem-bar mem-bar-${r.kind}`}
-                      style={{ width: `${max > 0 ? (v / max) * 80 : 0}%` }}
-                    />
-                    <span className="mem-bar-value">{v.toFixed(1)}%</span>
-                  </>
-                )}
-              </span>
+              {v === null ? (
+                <span className="mem-bar-na">not reported</span>
+              ) : (
+                <FigureBar kind={r.kind} fraction={max > 0 ? v / max : 0}>
+                  {v.toFixed(1)}%
+                </FigureBar>
+              )}
             </div>
           )
         })}

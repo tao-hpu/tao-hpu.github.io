@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Per-turn numbers from the Cognitive Workspace PoC run reported in
@@ -43,13 +44,9 @@ export default function WorkspaceReuseDemo() {
       <div className="mem-explorer-chart">
         <div className="mem-bar-row">
           <span className="mem-bar-label">Cognitive Workspace, memory reuse</span>
-          <span className="mem-bar-track">
-            <span
-              className="mem-bar mem-bar-chunks pc-amp-bar"
-              style={{ width: `${t.cwReuse * 80}%` }}
-            />
-            <span className="mem-bar-value">{(t.cwReuse * 100).toFixed(1)}%</span>
-          </span>
+          <FigureBar kind="chunks" fraction={t.cwReuse} slow>
+            {(t.cwReuse * 100).toFixed(1)}%
+          </FigureBar>
         </div>
         <div className="mem-bar-row">
           <span className="mem-bar-label">Traditional RAG, memory reuse</span>

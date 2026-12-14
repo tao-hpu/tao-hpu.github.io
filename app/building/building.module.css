@@ -1,0 +1,309 @@
+.flagship {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.36fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.eyebrow,
+.link {
+    color: var(--color-accent-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.flagship h2 {
+    margin: 0.75rem 0 1rem;
+    font: 600 clamp(2.375rem, 3.5vw, 3.125rem)/1.1 var(--font-serif);
+    letter-spacing: -0.045em;
+}
+
+.intro,
+.products p,
+.deployments p {
+    color: var(--color-muted);
+    font: 400 1.0625rem/1.5 var(--font-serif);
+    text-wrap: pretty;
+}
+
+.intro {
+    max-width: 48ch;
+    font-size: 1.1875rem;
+    margin-bottom: 1rem;
+}
+
+.link,
+.preview figcaption > span {
+    text-decoration: underline 1px var(--color-accent);
+    text-underline-offset: 0.3em;
+}
+
+.link {
+    display: inline-block;
+    padding-block: 0.35rem;
+}
+
+.link:hover,
+.preview:hover figcaption > span {
+    color: var(--color-text);
+}
+
+.license,
+.preview figcaption,
+.category,
+.deployments thead th,
+.deployments td:last-child,
+.interview {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.license {
+    margin-top: 1rem;
+    text-wrap: pretty;
+}
+
+.preview,
+.products a,
+.interview {
+    text-decoration: none;
+}
+
+.preview {
+    cursor: zoom-in;
+}
+
+.preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+}
+
+.preview figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.625rem 1.25rem;
+    margin-top: 0.75rem;
+    text-wrap: pretty;
+}
+
+.preview figcaption > span {
+    white-space: nowrap;
+    color: var(--color-accent-ink);
+}
+
+.section {
+    border-top: 1px solid var(--color-border);
+    padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.section h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
+    margin-top: 1.75rem;
+}
+
+.products a {
+    display: block;
+    color: var(--color-text);
+}
+
+.products h3 {
+    margin: 0.25rem 0 0.625rem;
+    font: 600 1.625rem/1.25 var(--font-serif);
+    letter-spacing: -0.035em;
+}
+
+.products h3 span,
+.interview h3 span {
+    font: 400 1rem var(--font-sans);
+    color: var(--color-muted);
+}
+
+.products a:hover h3,
+.interview:hover h3,
+.section a:hover h3 span {
+    color: var(--color-accent-ink);
+}
+
+.deployments {
+    margin-top: 1.5rem;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.deployments tbody tr {
+    border-top: 1px solid var(--color-border);
+}
+
+.deployments td,
+.deployments th {
+    vertical-align: top;
+    text-align: inherit;
+    padding: 1.25rem 0;
+}
+
+.deployments thead th {
+    padding: 0 0 0.625rem;
+    font-weight: 500;
+}
+
+.deployments :where(th, td):first-child {
+    width: 25%;
+    padding-right: 2rem;
+}
+
+.deployments :where(th, td):last-child {
+    width: 17%;
+    text-align: right;
+}
+
+.deployments tbody td:first-child {
+    font-size: 0.9375rem;
+    letter-spacing: -0.015em;
+}
+
+.deployments tbody th,
+.interview h3 {
+    font: 500 1.0625rem/1.4 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.deployments p {
+    margin-top: 0.25rem;
+    letter-spacing: normal;
+}
+
+.interview {
+    display: grid;
+    grid-template-columns: 25% 1fr 17%;
+    align-items: baseline;
+    padding-block: 1.5rem 0.5rem;
+}
+
+.interview time {
+    text-align: right;
+}
+
+@media (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preview figcaption {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 840px) {
+    .flagship {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .flagship > div {
+        display: contents;
+    }
+
+    .flagship .link {
+        justify-self: start;
+        padding-block: 0.75rem;
+    }
+
+    .license {
+        margin-top: 0.375rem;
+    }
+
+    .preview {
+        grid-row: 3;
+        margin-bottom: 1.25rem;
+    }
+
+    .intro {
+        max-width: 60ch;
+    }
+
+    .deployments,
+    .deployments tbody {
+        display: block;
+    }
+
+    .deployments thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .deployments tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem 1rem;
+        padding-block: 1.25rem;
+    }
+
+    .deployments tbody :is(th, td) {
+        width: auto;
+        padding: 0;
+    }
+
+    .deployments tbody th {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .deployments tbody td:first-child {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--color-accent-ink);
+    }
+
+    .interview {
+        grid-template-columns: 1fr;
+        gap: 0.625rem;
+    }
+
+    .interview time {
+        text-align: left;
+    }
+}
+
+@media (max-width: 540px) {
+    .products {
+        grid-template-columns: 1fr;
+        gap: 1.375rem;
+    }
+
+    .products h3 {
+        margin: 0.125rem 0 0.375rem;
+    }
+
+    .intro {
+        font-size: 1.125rem;
+    }
+}

@@ -127,7 +127,7 @@ export default function CgepSignalContrast() {
             <span className="cgep-track" aria-hidden="true">
               <span
                 className={`cgep-fill ${r.control ? 'mem-bar-baseline cgep-fill-control' : 'mem-bar-chunks'}`}
-                style={{ width: `${(r.k / r.n) * 100}%` }}
+                style={{ transform: `scaleX(${r.k / r.n})` }}
               />
             </span>
             <span className="cgep-value">

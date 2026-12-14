@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Mouth-exclusion audit of the six official evaluation sets: covert readout
@@ -72,14 +73,10 @@ export default function RegisterPlanBars() {
   const bar = (r: Row) => (
     <div className="mem-bar-row" key={r.label}>
       <span className="mem-bar-label">{r.label}</span>
-      <span className="mem-bar-track pc-amp-track">
-        <span className="pc-amp-ghost" style={{ width: `${(r.floor / MAXV) * 80}%` }} />
-        <span className={`mem-bar pc-amp-bar mem-bar-${r.kind}`} style={{ width: `${(r.covert / MAXV) * 80}%` }} />
-        <span className="mem-bar-value">
-          {r.covert.toFixed(1)}%
-          <em className="pc-amp-fold"> floor {r.floor.toFixed(1)}%</em>
-        </span>
-      </span>
+      <FigureBar kind={r.kind} fraction={r.covert / MAXV} reference={r.floor / MAXV} slow>
+        {r.covert.toFixed(1)}%
+        <em className="pc-amp-fold"> floor {r.floor.toFixed(1)}%</em>
+      </FigureBar>
     </div>
   )
 

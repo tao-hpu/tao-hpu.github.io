@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Positive control at the rhyme-planning position (the newline ending line 1):
@@ -49,10 +50,7 @@ const ROWS: { key: keyof Split; label: string; kind: 'chunks' | 'artifacts' | 'b
 const barRow = (key: string, label: string, v: number, kind: string) => (
   <div className="mem-bar-row" key={key}>
     <span className="mem-bar-label">{label}</span>
-    <span className="mem-bar-track">
-      <span className={`mem-bar mem-bar-${kind}`} style={{ width: `${(v / 100) * 80}%` }} />
-      <span className="mem-bar-value">{v.toFixed(1)}%</span>
-    </span>
+    <FigureBar kind={kind} fraction={v / 100}>{v.toFixed(1)}%</FigureBar>
   </div>
 )
 

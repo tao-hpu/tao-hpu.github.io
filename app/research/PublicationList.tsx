@@ -1,13 +1,21 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { STATUS_FILTERS, publications, type Publication } from './publications'
+import { STATUS_FILTERS, publications, type Publication, type PubLink } from './publications'
 
 type StatusKey = (typeof STATUS_FILTERS)[number]['key']
 
 // Newest first, in the array order of publications.ts; the status tabs do the
 // grouping, so the "All" view is a plain timeline.
 const ORDERED = publications
+
+const PAPER_LINK_LABELS = new Map([
+  ['arXiv', 'Paper on arXiv'],
+  ['DOI', 'Read paper (DOI)'],
+  ['OpenReview', 'Paper on OpenReview'],
+  ['PDF (Zenodo)', 'Paper on Zenodo'],
+  ['Report', 'Read report'],
+])
 
 function Badge({
   label,
@@ -30,7 +38,43 @@ function Badge({
   )
 }
 
+function PublicationLink({
+  link,
+  label = link.label,
+  className,
+}: {
+  link: PubLink
+  label?: string
+  className?: string
+}) {
+  const external = !link.internal && link.href.startsWith('http')
+
+  return (
+    <a
+      className={className}
+      href={link.href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+    >
+      {label}
+    </a>
+  )
+}
+
 function PubItem({ pub }: { pub: Publication }) {
+  const [showBibtex, setShowBibtex] = useState(false)
+  const links = pub.links ?? []
+  const paper =
+    links.find((link) => link.label === 'PDF' || link.label.startsWith('PDF (')) ??
+    links.find((link) => link.href === pub.titleHref && PAPER_LINK_LABELS.has(link.label))
+  const note = links.find((link) => link.label === 'Interactive note')
+  const doi = links.find((link) => link.label === 'DOI' && link !== paper)
+  const resources = links.filter((link) => link !== paper && link !== note && link !== doi)
+  const showResourceDisclosure = resources.length > 2
+  const hasActions =
+    paper || note || pub.bibtex || doi || (!showResourceDisclosure && resources.length > 0)
+  const bibtexId = `bibtex-${pub.id}`
+
   return (
     <div className="publication-simple-item">
       <div className="publication-simple-meta">
@@ -58,30 +102,54 @@ function PubItem({ pub }: { pub: Publication }) {
           <span className="publication-simple-title">{pub.title}</span>
         )}
         <p className="publication-takeaway">{pub.takeaway}</p>
+        {hasActions && (
+          <div className="publication-simple-links publication-actions">
+            {paper && (
+              <PublicationLink
+                link={paper}
+                label={PAPER_LINK_LABELS.get(paper.label) ?? 'Read paper (PDF)'}
+                className="publication-paper-link"
+              />
+            )}
+            {note && <PublicationLink link={note} />}
+            {pub.bibtex && (
+              <button
+                type="button"
+                className="bibtex-toggle"
+                aria-controls={bibtexId}
+                aria-expanded={showBibtex}
+                onClick={() => setShowBibtex((open) => !open)}
+              >
+                Cite (BibTeX)
+              </button>
+            )}
+            {doi && <PublicationLink link={doi} />}
+            {!showResourceDisclosure && resources.map((link) => (
+              <PublicationLink
+                key={link.href + link.label}
+                link={link}
+                className="publication-resource-link"
+              />
+            ))}
+          </div>
+        )}
+        {pub.bibtex && (
+          <pre className="bibtex-pre" id={bibtexId} hidden={!showBibtex}>{pub.bibtex}</pre>
+        )}
         <details className="publication-abstract">
           <summary>Abstract</summary>
           <p className="publication-simple-tldr">{pub.tldr}</p>
         </details>
-        {(pub.links?.length || pub.bibtex) && (
-          <div className="publication-simple-links">
-            {pub.links?.map((l) => (
-              <a
-                key={l.href + l.label}
-                href={l.href}
-                target={!l.internal && l.href.startsWith('http') ? '_blank' : undefined}
-                rel={!l.internal && l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {l.label}
-              </a>
-            ))}
-            {pub.bibtex && (
-              <button type="button" className="bibtex-toggle" aria-expanded="false">
-                BibTeX
-              </button>
-            )}
-          </div>
+        {showResourceDisclosure && (
+          <details className="publication-resources">
+            <summary>More resources</summary>
+            <div className="publication-simple-links publication-resource-links">
+              {resources.map((link) => (
+                <PublicationLink key={link.href + link.label} link={link} />
+              ))}
+            </div>
+          </details>
         )}
-        {pub.bibtex && <pre className="bibtex-pre" hidden>{pub.bibtex}</pre>}
       </div>
     </div>
   )

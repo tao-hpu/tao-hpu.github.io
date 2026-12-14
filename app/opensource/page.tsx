@@ -1,4 +1,8 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
+import SectionHeader from '@/components/SectionHeader'
+import { CausalMaskFigure, ShearFigure } from './course-figures'
+import styles from './opensource.module.css'
 
 export const metadata: Metadata = {
   title: 'Open Source',
@@ -20,680 +24,374 @@ export const metadata: Metadata = {
   },
 }
 
-type UpstreamPull = {
-  number: number
-  summary: React.ReactNode
+type ResourceLink = {
+  href: string
+  label: string
 }
+
+type Resource = {
+  title: string
+  figure?: ReactNode
+  zhTitle?: string
+  detail: string
+  description: ReactNode
+  links: ResourceLink[]
+}
+
+const featuredCourses: Resource[] = [
+  {
+    title: 'Linear Algebra to Attention',
+    figure: <ShearFigure />,
+    zhTitle: '线性代数 → 注意力',
+    detail: '35 interactive lessons in 9 parts · In Chinese · React / TypeScript',
+    description:
+      'Change a matrix and watch the grid move. Follow the same operations from vectors and projections to attention in a Transformer.',
+    links: [
+      { href: 'https://l2a.fim.ai', label: 'Read course' },
+      { href: 'https://github.com/tao-hpu/linalg-to-attention', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'Build an LLM from Scratch',
+    figure: <CausalMaskFigure />,
+    zhTitle: '从 0 到 1 手搓大模型',
+    detail: 'Interactive course · In Chinese · Python / React',
+    description:
+      'Start with a character-level bigram model and work up to GPT-2 124M. Inspect attention, training and sampling as you write the code.',
+    links: [
+      { href: 'https://learn-llm.fim.ai', label: 'Read course' },
+      { href: 'https://github.com/tao-hpu/llm-from-scratch', label: 'Code on GitHub' },
+      { href: 'https://github.com/tao-hpu/learn-llm', label: 'Site source' },
+    ],
+  },
+]
+
+const learningResources: Resource[] = [
+  {
+    title: 'Algorithm Visualization Lab',
+    zhTitle: '算法可视化实验室',
+    detail: 'Interactive notes · In Chinese · React / TypeScript',
+    description: 'A notebook of interactive algorithms. Change an input and follow the steps of a sort or graph traversal.',
+    links: [
+      { href: 'https://algo.fim.ai', label: 'Explore the lab' },
+      { href: 'https://github.com/tao-hpu/algo-viz', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'IELTS Whitepaper',
+    zhTitle: '雅思白皮书',
+    detail: 'Course · In Chinese · React / TypeScript',
+    description:
+      'A guide to the four IELTS sections based on the official band descriptors. It covers score planning, question types, speaking and writing frameworks, and targeted practice.',
+    links: [
+      { href: 'https://ielts.fim.ai', label: 'Read online' },
+      { href: 'https://github.com/tao-hpu/ielts-whitepaper', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'English Catalog',
+    zhTitle: '英语名录',
+    detail: 'Grammar reader · 20 sections in 4 parts · React / TypeScript',
+    description:
+      'A Chinese-English grammar reader for Chinese speakers. It starts with tense and aspect, then covers sentence patterns, clauses, non-finite verbs, common phrases, and language for meetings.',
+    links: [
+      { href: 'https://english.fim.ai', label: 'Read online' },
+      { href: 'https://github.com/tao-hpu/english-catalog', label: 'GitHub' },
+    ],
+  },
+  {
+    title: 'Weight Management Whitepaper',
+    zhTitle: '体重白皮书',
+    detail: 'Guide in progress · In Chinese',
+    description:
+      'A sourced guide to losing weight and keeping it off. Its first section includes a calculator that compares long-term estimates for diet, exercise, and a combination of the two.',
+    links: [
+      { href: 'https://body.fim.ai', label: 'Read online' },
+      { href: 'https://github.com/tao-hpu/body-whitepaper', label: 'GitHub' },
+    ],
+  },
+]
+
+const researchTools: Resource[] = [
+  {
+    title: 'Tuto',
+    detail: 'Citation auditing · Python · Apache-2.0',
+    description:
+      'Checks whether references exist and support the claims they accompany. Its ACL 2026 audit confirmed 2 nonexistent references among 209,985 across 4,459 papers. Three claim-support estimates (0.95%, 5.66%, and 6.12%) diverged due to an unlogged judge model.',
+    links: [
+      { href: 'https://github.com/tao-hpu/tuto', label: 'GitHub' },
+      { href: 'https://tuto.fim.ai/report', label: 'Report' },
+      { href: 'https://tuto.fim.ai/check', label: 'Check a paper' },
+      { href: '/articles/acl-2026-citation-audit', label: 'Companion note' },
+    ],
+  },
+  {
+    title: 'awesome-proactive-agents',
+    detail: 'Literature map · English and Chinese',
+    description:
+      'Maps research on when AI assistants should act unprompted across five stages: signals, decision, action, memory, and evaluation and self-improvement. Entries draw on full-text reads. Pull requests are welcome.',
+    links: [{ href: 'https://github.com/tao-hpu/awesome-proactive-agents', label: 'GitHub' }],
+  },
+]
+
+const developerTools: Resource[] = [
+  {
+    title: 'nano-spec',
+    detail: 'Task specification',
+    description: 'A short task specification for AI-assisted development that captures the goal, constraints, and acceptance criteria.',
+    links: [{ href: 'https://github.com/tao-hpu/nano-spec', label: 'GitHub' }],
+  },
+  {
+    title: 'ccmap',
+    detail: 'CLI · TypeScript',
+    description: 'Turns local Claude Code and Codex usage into a GitHub-style heatmap for an embeddable badge or shareable HTML report.',
+    links: [{ href: 'https://github.com/tao-hpu/ccmap', label: 'GitHub' }],
+  },
+  {
+    title: 'certease',
+    detail: 'TLS automation · Bash',
+    description: (
+      <>
+        Automates certificate setup across standard, LNMP, and BT panel nginx installs. Includes{' '}
+        <code>doctor</code> and <code>status</code> commands and falls back from ZeroSSL to
+        Let&apos;s Encrypt.
+      </>
+    ),
+    links: [{ href: 'https://github.com/tao-hpu/certease', label: 'GitHub' }],
+  },
+]
 
 type UpstreamProject = {
   repo: string
-  tags: string[]
-  pulls: UpstreamPull[]
+  tag: string
+  pulls: { number: number; summary: ReactNode }[]
 }
 
 // Merged pull requests authored by tao-hpu in repositories outside tao-hpu/* and fim-ai/*.
 const upstreamContributions: UpstreamProject[] = [
   {
     repo: 'openai/openai-cookbook',
-    tags: ['Docs'],
+    tag: 'Documentation',
     pulls: [
       {
         number: 2841,
         summary: (
-          <>
-            Fixes figure URLs in the two Deep Research API notebooks so each image loads from{' '}
-            <code>../../images/</code> at the repository root.
-          </>
+          <>Fixes figure paths to <code>../../images/</code> in two Deep Research API notebooks.</>
         ),
       },
     ],
   },
   {
     repo: 'docling-project/docling',
-    tags: ['Python'],
+    tag: 'Python',
     pulls: [
       {
         number: 4336,
-        summary:
-          'Renders nine East Asian DOCX numbering formats, including Chinese counting, Japanese counting, and circled digits, as list markers.',
+        summary: 'Renders nine East Asian DOCX numbering formats as list markers.',
       },
     ],
   },
   {
     repo: 'docling-project/docling-core',
-    tags: ['Python'],
+    tag: 'Python',
     pulls: [
       {
         number: 799,
-        summary:
-          'Keeps an original Markdown list marker in AUTO mode when it contains any Unicode letter or digit, so markers such as 第九条 and ① stay in the export.',
+        summary: 'Preserves Markdown list markers containing Unicode letters or digits in AUTO mode, including 第九条 and ①.',
       },
     ],
   },
   {
     repo: 'acmesh-official/acme.sh',
-    tags: ['Shell'],
+    tag: 'Shell',
     pulls: [
       {
         number: 7278,
-        summary:
-          'Writes certificate config to a temporary copy, checks it, and replaces the original only after the write succeeds, so a full disk leaves the conf intact.',
+        summary: 'Checks a temporary config copy before replacing the original so a full disk leaves the original intact.',
       },
     ],
   },
   {
     repo: 'openai/openai-agents-python',
-    tags: ['Python'],
+    tag: 'Python',
     pulls: [
       {
         number: 5142,
-        summary:
-          'Restores a paused nested agent-as-tool run against that tool’s own agent, so the saved agent references resolve to the agent they were serialized with.',
+        summary: 'Resumes a paused agent-as-tool run with the nested agent that serialized its state.',
       },
     ],
   },
   {
     repo: 'eigenpal/docx-editor',
-    tags: ['TypeScript'],
+    tag: 'TypeScript',
     pulls: [
       {
         number: 539,
-        summary: (
-          <>
-            Measures and paints CJK text in the document&rsquo;s <code>eastAsia</code> font
-            (<code>w:rFonts w:eastAsia</code> and the theme&rsquo;s East Asian faces).
-          </>
-        ),
+        summary: <>Measures and renders CJK text in the document&apos;s <code>eastAsia</code> font.</>,
       },
       {
         number: 540,
-        summary:
-          'Wraps CJK text at the column width with UAX #14 ideographic breaks and basic kinsoku.',
+        summary: 'Wraps CJK text at the column width using Unicode line breaks and rules for where punctuation can appear.',
       },
     ],
   },
   {
     repo: 'unicodeveloper/awesome-nextjs',
-    tags: ['Awesome List'],
-    pulls: [
-      {
-        number: 373,
-        summary: 'Adds FIM Agent to the curated Next.js list.',
-      },
-    ],
+    tag: 'Curated list',
+    pulls: [{ number: 373, summary: 'Adds FIM Agent to the curated Next.js list.' }],
   },
   {
     repo: 'kyrolabs/awesome-agents',
-    tags: ['Awesome List'],
-    pulls: [
-      {
-        number: 196,
-        summary: 'Adds FIM Agent to the curated agents list.',
-      },
-    ],
+    tag: 'Curated list',
+    pulls: [{ number: 196, summary: 'Adds FIM Agent to the curated agents list.' }],
   },
   {
     repo: 'PaddlePaddle/PaddleFormers',
-    tags: ['Docs'],
+    tag: 'Documentation',
     pulls: [
       {
         number: 1800,
-        summary:
-          'Removes a leftover sentence from the CPM-LM readme that said plato-mini does not support one-line prediction.',
+        summary: 'Removes an outdated claim in the CPM-LM README about one-line prediction in plato-mini.',
       },
     ],
   },
   {
     repo: 'PaddlePaddle/PaddleNLP',
-    tags: ['Docs'],
+    tag: 'Documentation',
     pulls: [
       {
         number: 1675,
-        summary: (
-          <>
-            Fixes the VisualDL launch example so the command passes <code>--logdir</code>.
-          </>
-        ),
+        summary: <>Fixes the VisualDL launch example to pass <code>--logdir</code>.</>,
       },
     ],
   },
 ]
 
+function ProjectLink({ href, children, label }: { href: string; children: ReactNode; label?: string }) {
+  const isExternal = href.startsWith('https://')
+
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+    >
+      {children}
+    </a>
+  )
+}
+
+function ResourceItem({ resource }: { resource: Resource }) {
+  return (
+    <li className={styles.resource}>
+      {resource.figure ? (
+        <ProjectLink href={resource.links[0].href}>
+          {resource.figure}
+          <h3>{resource.title}</h3>
+        </ProjectLink>
+      ) : (
+        <h3>{resource.title}</h3>
+      )}
+      {resource.zhTitle && (
+        <p className={styles.originalTitle} lang="zh-Hans">{resource.zhTitle}</p>
+      )}
+      <p className={styles.detail}>{resource.detail}</p>
+      <p className={styles.description}>{resource.description}</p>
+      <ul className={styles.links}>
+        {resource.links.map(({ href, label }) => (
+          <li key={href}>
+            <ProjectLink href={href} label={`${label} for ${resource.title}`}>{label}</ProjectLink>
+          </li>
+        ))}
+      </ul>
+    </li>
+  )
+}
+
+const pageLinks = [
+  { href: '#learning', label: 'Learning' },
+  { href: '#upstream-contributions', label: 'Upstream PRs' },
+  { href: '#research-tools', label: 'Research tools' },
+  { href: '#ai-coding', label: 'AI coding & ops' },
+]
+
+const upstreamPullCount = upstreamContributions.reduce((count, { pulls }) => count + pulls.length, 0)
+
 export default function OpenSource() {
   return (
     <div className="subpage opensource-page">
       <main className="page-opensource" id="main">
-        {/* Hero Section */}
-        <section className="hero hero-solo">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <strong>
-                <span className="word-fade underline" style={{ '--i': 0 } as React.CSSProperties}>
-                  Open
-                </span>{' '}
-                <span className="word-fade" style={{ '--i': 1 } as React.CSSProperties}>
-                  Source.
-                </span>
-              </strong>
-            </h1>
-            <p className="hero-description fade-in" style={{ animationDelay: '0.6s' }}>
-              <strong>Courses, research tools, coding utilities, and ops automation</strong>, with
-              source on GitHub.
-            </p>
-            <p className="hero-note">
-              Code is MIT or Apache-2.0; course text may carry its own license,
-              stated in each repository. Product work and client deployments live on{' '}
-              <a href="/building">
-                <strong>Building</strong>
-              </a>
-              ; the flagship agent platform,{' '}
-              <a href="https://github.com/fim-ai/fim-one" target="_blank" rel="noopener noreferrer">
-                <strong>FIM One</strong>
-              </a>
-              , is source-available rather than open source.
-            </p>
+        <SectionHeader title="Open Source" links={pageLinks}>
+          I publish interactive courses and tools on GitHub and contribute fixes to the projects I use.
+        </SectionHeader>
 
-            <nav className="section-jump-links" aria-label="On this page">
-              <a href="#learning">Learning</a>
-              <a href="#research-tools">Research tools</a>
-              <a href="#ai-coding">AI coding &amp; ops</a>
-              <a href="#upstream-contributions">Upstream contributions</a>
-            </nav>
-          </div>
+        <section className={`section-shell ${styles.section} ${styles.learning}`} id="learning">
+          <h2>Learning</h2>
+          <ul className={styles.featuredCourses}>
+            {featuredCourses.map((resource) => <ResourceItem key={resource.title} resource={resource} />)}
+          </ul>
+          <ul className={styles.learningResources}>
+            {learningResources.map((resource) => <ResourceItem key={resource.title} resource={resource} />)}
+          </ul>
         </section>
 
-        {/* Learning Section */}
-        <section className="publications-section" id="learning">
-          <h2 className="section-title-small fade-on-scroll">Learning</h2>
-
-          <div className="publication-simple-list fade-on-scroll">
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Course</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">React · TypeScript</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://l2a.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  linalg-to-attention: 线性代数 → 注意力
-                </a>
-                <p className="publication-simple-tldr">
-                  The visual prelude to <em>llm-from-scratch</em>: building from a single vector all
-                  the way up to the attention mechanism, one geometric move at a time. Every page
-                  answers a single <em>why</em>: drag a slider, change a parameter, watch the
-                  geometry shift, then one line ties it straight back to LLMs. From vectors and
-                  matrices through SVD, softmax, and cross-entropy to self-attention and the
-                  Transformer block, in <strong>35 interactive lessons across 9 parts</strong>, so
-                  you understand the math behind training, fine-tuning, and inference instead of just
-                  calling an API.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://l2a.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/linalg-to-attention"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
+        <section className={`section-shell ${styles.section}`} id="upstream-contributions">
+          <span className={styles.legacyAnchor} id="contributions" aria-hidden="true" />
+          <header className={styles.sectionHeader}>
+            <h2>Upstream contributions</h2>
+            <p>{upstreamPullCount} merged pull requests across {upstreamContributions.length} projects maintained by others.</p>
+          </header>
+          <ul className={styles.upstreamList}>
+            {upstreamContributions.map(({ repo, tag, pulls }) => (
+              <li className={styles.upstreamRow} key={repo}>
+                <div className={styles.repo}>
+                  <h3><ProjectLink href={`https://github.com/${repo}`}>{repo}</ProjectLink></h3>
+                  <p className={styles.detail}>{tag}</p>
                 </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Course</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">Python · React</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://learn-llm.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  llm-from-scratch: 从 0 到 1 手搓大模型
-                </a>
-                <p className="publication-simple-tldr">
-                  A from-scratch LLM course in Chinese: build a Transformer by hand, line by line,
-                  starting from a character-level bigram and working all the way up to reproducing{' '}
-                  <strong>GPT-2 124M</strong>, with interactive in-browser visualizations at
-                  every step. Aimed at readers who want to understand attention, training, and
-                  sampling by writing the code, not just calling an API.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://learn-llm.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/llm-from-scratch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Code (GitHub)
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/learn-llm"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Site source (GitHub)
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Notes</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">React · TypeScript</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://algo.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  algo-viz: 算法可视化实验室
-                </a>
-                <p className="publication-simple-tldr">
-                  The visual counterpart to the LLM courses, turned on algorithms themselves: drag a
-                  handle, watch a sorting pass or a graph traversal rearrange, and read off the
-                  geometric idea underneath. A living notebook in Chinese that grows one algorithm at a
-                  time, for readers who want to <em>see</em> why an algorithm works instead of
-                  memorizing its steps.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://algo.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/algo-viz"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Course</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">React · TypeScript</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://ielts.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ielts-whitepaper: 雅思白皮书
-                </a>
-                <p className="publication-simple-tldr">
-                  Treats IELTS not as an English exam but as{' '}
-                  <strong>a scoring system you can reverse-engineer</strong>: starting from the
-                  official band descriptors and working backwards to what each of Listening, Reading,
-                  Writing, and Speaking rewards. It covers score-allocation strategy,
-                  question-type maps, speaking and writing frameworks, and a
-                  diagnose&nbsp;&rarr;&nbsp;prescribe&nbsp;&rarr;&nbsp;retrain prep loop. Written in
-                  Chinese, for everyone heading out into the world.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://ielts.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/ielts-whitepaper"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Course</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">React · TypeScript</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://english.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  english-catalog: 英语名录
-                </a>
-                <p className="publication-simple-tldr">
-                  A Chinese-English grammar reader for speakers of Chinese. The two languages do not
-                  share one system of tense, aspect, or state, so the book opens with that contrast
-                  and then walks sentence patterns, auxiliaries and tense, clauses, non-finite verbs,
-                  lexical chunks, and meeting language in{' '}
-                  <strong>20 sections across 4 parts</strong>. Band descriptors and the prep loop are
-                  in <em>ielts-whitepaper</em>; this volume is the grammar underneath.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://english.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/english-catalog"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Guide</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-                <span className="venue-badge venue-badge-secondary">In progress</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://body.fim.ai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  body-whitepaper: 体重白皮书
-                </a>
-                <p className="publication-simple-tldr">
-                  A guide to losing weight and keeping it off, built on one idea:{' '}
-                  <strong>body weight is a reading, behavior is the dial</strong>. Each number is
-                  tied to its source. The first section ships a calculator that takes current and
-                  target weight and returns where three plans settle (exercise only, diet only,
-                  both), using Hall et al.&apos;s rule of about 24&nbsp;kcal/day per kg and exercise
-                  compensation from 18% in short studies to 84% over about 80 weeks.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://body.fim.ai" target="_blank" rel="noopener noreferrer">
-                    Read online
-                  </a>
-                  <a
-                    href="https://github.com/tao-hpu/body-whitepaper"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Research Tools Section */}
-        <section className="publications-section" id="research-tools">
-          <h2 className="section-title-small fade-on-scroll">Research Tools</h2>
-
-          <div className="publication-simple-list fade-on-scroll">
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">
-                  <svg className="badge-star" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.2l2.95 6.36 6.85.66-5.16 4.57 1.5 6.71L12 17.6l-6.14 3.5 1.5-6.71L2.2 9.22l6.85-.66z" />
-                  </svg>
-                  Featured
-                </span>
-                <span className="venue-badge venue-badge-secondary">Python</span>
-                <span className="venue-badge venue-badge-secondary">Apache-2.0</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://github.com/tao-hpu/tuto"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Tuto: Citation-integrity auditing at corpus scale
-                </a>
-                <p className="publication-simple-tldr">
-                  Audits whether a paper's references exist and, for claim citations, whether the
-                  cited paper supports the claim. The first run covered all{' '}
-                  <strong>209,985 references</strong> in the ACL&nbsp;2026 proceedings (4,459
-                  papers): 2 were confirmed nonexistent (0.001%). The claim-support rate did not
-                  replicate: three runs of the same pipeline gave 0.95%, 5.66%, and 6.12%, traced to
-                  an unlogged judge model. The report publishes all three runs and treats the
-                  non-replication as the finding.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://github.com/tao-hpu/tuto" target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                  <a href="https://tuto.fim.ai/report" target="_blank" rel="noopener noreferrer">
-                    Report
-                  </a>
-                  <a href="https://tuto.fim.ai/check" target="_blank" rel="noopener noreferrer">
-                    Check a paper
-                  </a>
-                  <a href="/articles/acl-2026-citation-audit">Companion note</a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Awesome List</span>
-                <span className="venue-badge venue-badge-secondary">Survey</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://github.com/tao-hpu/awesome-proactive-agents"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  awesome-proactive-agents: When should an always-on agent intervene?
-                </a>
-                <p className="publication-simple-tldr">
-                  A curated field map of proactive AI assistance, organized around one question most
-                  agent work skips: should the agent act right now, unprompted? Each work is placed in a
-                  five-stage pipeline (signals, decision, action, memory, evaluation &amp;
-                  self-improvement) by which part of the intervention trade-off it advances, with notes
-                  corrected from full-text reads rather than abstracts. Bilingual (EN / 中文), open to
-                  PRs.
-                </p>
-                <div className="publication-simple-links">
-                  <a
-                    href="https://github.com/tao-hpu/awesome-proactive-agents"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AI Coding & Ops Section */}
-        <section className="publications-section" id="ai-coding">
-          <h2 className="section-title-small fade-on-scroll">AI Coding &amp; Ops</h2>
-
-          <div className="publication-simple-list fade-on-scroll">
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">
-                  <svg className="badge-star" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.2l2.95 6.36 6.85.66-5.16 4.57 1.5 6.71L12 17.6l-6.14 3.5 1.5-6.71L2.2 9.22l6.85-.66z" />
-                  </svg>
-                  Featured
-                </span>
-                <span className="venue-badge venue-badge-secondary">Methodology</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://github.com/tao-hpu/nano-spec"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  nano-spec: Spec-driven thinking, nano-sized docs
-                </a>
-                <p className="publication-simple-tldr">
-                  A lightweight task-specification format for AI-assisted development. Instead of
-                  heavyweight specs or no spec at all, nano-spec captures just enough intent
-                  (goal, constraints, acceptance) in a tiny document the model and you can both
-                  hold in your head, so agents build the right thing on the first pass.
-                </p>
-                <div className="publication-simple-links">
-                  <a
-                    href="https://github.com/tao-hpu/nano-spec"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">CLI</span>
-                <span className="venue-badge venue-badge-secondary">TypeScript</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://github.com/tao-hpu/ccmap"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ccmap: Coding heatmap for Claude Code + Codex
-                </a>
-                <p className="publication-simple-tldr">
-                  Scans your local Claude&nbsp;Code and Codex usage and renders a GitHub-style coding
-                  heatmap, both as an embeddable badge and a shareable HTML report, so you can
-                  see when and how much you actually code with AI assistants.
-                </p>
-                <div className="publication-simple-links">
-                  <a href="https://github.com/tao-hpu/ccmap" target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="publication-simple-item">
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Ops</span>
-                <span className="venue-badge venue-badge-secondary">Shell</span>
-              </div>
-              <div className="publication-simple-body">
-                <a
-                  className="publication-simple-title"
-                  href="https://github.com/tao-hpu/certease"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  certease: Bash ACME / SSL orchestration
-                </a>
-                <p className="publication-simple-tldr">
-                  One-command TLS certificates for heterogeneous fleets. Auto-detects the nginx flavor
-                  (standard / LNMP / BT panel), gives you unified observability (<code>doctor</code> /{' '}
-                  <code>status</code>), and falls back across CAs
-                  (ZeroSSL&nbsp;&rarr;&nbsp;Let's&nbsp;Encrypt). Built for ops managing many
-                  servers that were never set up the same way twice.
-                </p>
-                <div className="publication-simple-links">
-                  <a
-                    href="https://github.com/tao-hpu/certease"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Upstream Contributions: merged PRs authored by tao-hpu in other people's repos */}
-        <section className="publications-section" id="upstream-contributions">
-          {/* Previous in-page links used #contributions. */}
-          <span id="contributions" />
-          <h2 className="section-title-small fade-on-scroll">Upstream Contributions</h2>
-          <p className="upstream-lead fade-on-scroll">
-            Merged pull requests in repositories maintained by other people.
-          </p>
-
-          <div className="publication-simple-list fade-on-scroll">
-            {upstreamContributions.map((project) => (
-              <div className="publication-simple-item" key={project.repo}>
-                <div className="publication-simple-meta">
-                  <span className="venue-badge">Merged</span>
-                  {project.tags.map((tag) => (
-                    <span className="venue-badge venue-badge-secondary" key={tag}>
-                      {tag}
-                    </span>
+                <ul className={styles.pullList}>
+                  {pulls.map(({ number, summary }) => (
+                    <li key={number}>
+                      <ProjectLink
+                        href={`https://github.com/${repo}/pull/${number}`}
+                        label={`Pull request ${number} in ${repo}`}
+                      >
+                        #{number}
+                      </ProjectLink>
+                      <span>{summary}</span>
+                    </li>
                   ))}
-                </div>
-                <div className="publication-simple-body">
-                  <a
-                    className="publication-simple-title"
-                    href={`https://github.com/${project.repo}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {project.repo}
-                  </a>
-                  <ul className="upstream-pr-list">
-                    {project.pulls.map((pull) => (
-                      <li key={pull.number}>
-                        <a
-                          href={`https://github.com/${project.repo}/pull/${pull.number}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          #{pull.number}
-                        </a>
-                        <span>{pull.summary}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                </ul>
+              </li>
             ))}
-          </div>
-
-          <p className="contribution-more fade-on-scroll">
-            Longer notes on the larger fixes are on my{' '}
-            <a
-              href="https://github.com/tao-hpu#-selected-contributions"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub profile
-            </a>
-            .
+          </ul>
+          <p className={styles.more}>
+            I write about selected fixes on my{' '}
+            <ProjectLink href="https://github.com/tao-hpu#-selected-contributions">GitHub profile</ProjectLink>.
           </p>
         </section>
 
+        <section className={`section-shell ${styles.section}`} id="research-tools">
+          <h2>Research tools</h2>
+          <ul className={styles.researchTools}>
+            {researchTools.map((resource) => <ResourceItem key={resource.title} resource={resource} />)}
+          </ul>
+        </section>
+
+        <section className={`section-shell ${styles.section}`} id="ai-coding">
+          <h2>AI coding &amp; ops</h2>
+          <ul className={styles.developerTools}>
+            {developerTools.map((resource) => <ResourceItem key={resource.title} resource={resource} />)}
+          </ul>
+        </section>
+
+        <aside className={`section-shell ${styles.licenseNote}`} aria-label="Licensing and related work">
+          <p>Project code uses MIT or Apache-2.0. Each repository lists any separate license for its course text.</p>
+          <p>
+            See <ProjectLink href="/building">Building</ProjectLink> for product work and client deployments.{' '}
+            <ProjectLink href="https://github.com/fim-ai/fim-one">FIM One</ProjectLink> is a source-available agent platform.
+          </p>
+        </aside>
       </main>
     </div>
   )

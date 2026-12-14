@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Source_Serif_4 } from 'next/font/google'
 import Footer from '@/components/Footer'
-import HandDrawnFilter from '@/components/HandDrawnFilter'
 import Nav from '@/components/Nav'
 import PersonJsonLd from '@/components/PersonJsonLd'
 import SiteEffects from '@/components/SiteEffects'
@@ -80,10 +79,9 @@ export const viewport: Viewport = {
   ],
 }
 
-// Runs before paint: motion-ready gate + theme from localStorage/system,
+// Runs before paint: theme from localStorage/system,
 // plus recovery if a static-export RSC payload URL (*.txt) was opened directly.
 const bootScript = `
-document.documentElement.classList.add('motion-ready');
 (function () {
   try {
     var t = localStorage.getItem('theme');
@@ -132,7 +130,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <HandDrawnFilter />
         <Nav />
         {children}
         <Footer />
