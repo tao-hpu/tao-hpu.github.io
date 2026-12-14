@@ -1,10 +1,27 @@
-/* 论文与贡献列表: publication 条目与徽章、contribution list、topic tag、BibTeX 展开, 以及本族的窄屏断点。research 与 articles 两页共用。 */
+/* Research 列表、分类、徽章与 BibTeX。 */
 
 /* Publications Section */
 .publications-section {
     padding: 3.5rem 3rem 2rem;
     max-width: var(--max-width);
     margin: 0 auto;
+}
+
+.page-research .publications-section {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-research .section-title-small {
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.035em;
+}
+
+.page-research .pub-filters {
+    margin-top: 0.5rem;
+}
+
+.page-research .publication-simple-list {
+    margin-top: 0;
 }
 
 .venue-badge {
@@ -135,141 +152,82 @@ a.publication-simple-item {
     color: var(--color-accent-ink);
 }
 
-/* Contribution List (upstream / merged PRs) */
-.contribution-list {
-    max-width: var(--content-width);
-    margin: 1rem auto 0;
-    padding: 0;
-    list-style: none;
-    width: 100%;
-    box-sizing: border-box;
+.publication-actions {
+    align-items: center;
+    gap: 0 1rem;
+    margin-top: 0.5rem;
 }
 
-.contribution-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding: 1.125rem 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.contribution-item:first-child {
-    border-top: 1px solid var(--color-border);
-}
-
-.contribution-status {
+.publication-actions a,
+.publication-actions .bibtex-toggle,
+.publication-resource-links a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 150px;
-    flex-shrink: 0;
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    text-transform: none;
-    letter-spacing: 0;
+    min-height: 1.7rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+}
+
+.publication-actions .publication-paper-link {
     color: var(--color-accent-ink);
-    background: var(--color-accent-light);
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    align-self: flex-start;
-    margin-top: 0.1rem;
+    font-weight: 650;
 }
 
-.contribution-text {
-    flex: 1;
-    min-width: 0;
-    font-family: var(--font-serif);
-    font-size: 0.9375rem;
-    color: var(--color-muted);
-    line-height: 1.55;
-}
-
-.contribution-text a {
+.publication-actions .publication-paper-link:hover {
     color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.contribution-text a:hover {
+.publication-actions .publication-resource-link,
+.publication-resource-links a {
+    color: var(--color-muted);
+}
+
+.publication-actions .publication-resource-link:hover,
+.publication-resource-links a:hover {
     color: var(--color-accent-ink);
 }
 
-/* Pointer to the full per-PR list, which lives on the GitHub profile */
-.contribution-more {
-    max-width: var(--content-width);
-    margin: 1rem auto 0;
-    width: 100%;
-    box-sizing: border-box;
+.pub-list-wrap details:not([open]) {
+    display: inline-block;
+    margin-right: 1.25rem;
+    vertical-align: top;
+}
+
+.pub-list-wrap details > summary {
+    display: inline-block;
+    cursor: pointer;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
     color: var(--color-muted);
-}
-
-.contribution-more a {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-
-.contribution-more a:hover {
-    color: var(--color-accent-ink);
-}
-
-#contributions {
-    display: block;
-    height: 0;
-}
-
-.upstream-lead {
-    max-width: var(--content-width);
-    margin: 0 auto;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    color: var(--color-muted);
-    line-height: 1.6;
-}
-
-.upstream-pr-list {
     list-style: none;
-    margin: 0.7rem 0 0;
-    padding: 0;
+    padding: 0.3rem 0;
+    line-height: 1.15rem;
 }
 
-.upstream-pr-list li + li {
-    margin-top: 0.45rem;
+.pub-list-wrap details > summary::-webkit-details-marker {
+    display: none;
 }
 
-.upstream-pr-list li {
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    color: var(--color-muted);
-    line-height: 1.65;
+.pub-list-wrap details > summary::before {
+    content: '+ ';
 }
 
-.upstream-pr-list a {
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-    margin-right: 0.5rem;
-    white-space: nowrap;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+.pub-list-wrap details[open] > summary::before {
+    content: '− ';
 }
 
-.upstream-pr-list a:hover {
+.pub-list-wrap details > summary:hover {
     color: var(--color-accent-ink);
+}
+
+@media print {
+    .pub-list-wrap details > summary {
+        display: none;
+    }
+}
+
+.publication-resource-links {
+    gap: 0 1rem;
 }
 
 /* Topic tag (per publication) */
@@ -323,25 +281,6 @@ a.publication-simple-item {
 
 .page-research .publication-simple-item {
     gap: 2rem;
-}
-
-.page-opensource .publications-section {
-    padding-top: 3rem;
-    padding-bottom: 1.25rem;
-}
-
-.page-opensource .publication-simple-list {
-    margin-top: 0.75rem;
-}
-
-.page-opensource .publication-simple-item {
-    grid-template-columns: auto 1fr;
-    padding: 1.35rem 0;
-}
-
-.page-opensource .publication-simple-title {
-    font-family: var(--font-sans);
-    font-size: 1.08rem;
 }
 
 /* BibTeX toggle — stays inline in the links row; code block expands below */
@@ -400,12 +339,7 @@ a.publication-simple-item {
 }
 
 @media (max-width: 768px) {
-    .page-opensource .publications-section {
-        padding-top: 2.5rem;
-    }
-
-    .publications-section,
-    .articles-section {
+    .publications-section {
         padding: 2rem 1.5rem;
     }
 
@@ -427,28 +361,40 @@ a.publication-simple-item {
         margin-top: 0.25rem;
     }
 
-    .page-opensource .publication-simple-item {
-        grid-template-columns: 1fr;
+    .pub-list-wrap .publication-simple-item {
+        gap: 0.6rem;
     }
 
-    .contribution-item {
-        flex-direction: column;
-        gap: 0.5rem;
-        align-items: flex-start;
+    .pub-list-wrap .publication-simple-body {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+    .publication-actions a,
+    .publication-actions .bibtex-toggle,
+    .publication-resource-links a {
+        min-height: 2.75rem;
     }
 
-    .contribution-status {
-        width: auto;
+    .pub-list-wrap details > summary {
+        padding-block: 0.8rem;
     }
 }
 
 @media (max-width: 480px) {
-    .page-opensource .publications-section {
-        padding-top: 2rem;
+    .pub-filters {
+        column-gap: 0.625rem;
     }
 
-    .publications-section,
-    .articles-section {
+    .pub-filter {
+        gap: 0.2rem;
+        padding-inline: 0;
+        font-size: 0.75rem;
+        min-height: 44px;
+    }
+
+    .publications-section {
         padding: 1.5rem 1.5rem 2.5rem;
     }
 }

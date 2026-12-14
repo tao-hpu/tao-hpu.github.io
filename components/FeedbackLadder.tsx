@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Survey §7.2: "each rung is a truer measure of intervention quality than the
@@ -84,21 +85,11 @@ export default function FeedbackLadder() {
       <div className="mem-explorer-chart">
         <div className="mem-bar-row">
           <span className="mem-bar-label">truer measure of timing</span>
-          <span className="mem-bar-track">
-            <span
-              className="mem-bar mem-bar-chunks"
-              style={{ width: `${(r.truth / 4) * 80}%` }}
-            />
-          </span>
+          <FigureBar kind="chunks" fraction={r.truth / 4} />
         </div>
         <div className="mem-bar-row">
           <span className="mem-bar-label">attributable to one act</span>
-          <span className="mem-bar-track">
-            <span
-              className="mem-bar mem-bar-artifacts"
-              style={{ width: `${(r.attrib / 4) * 80}%` }}
-            />
-          </span>
+          <FigureBar kind="artifacts" fraction={r.attrib / 4} />
         </div>
       </div>
 

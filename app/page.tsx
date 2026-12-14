@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import HeroIndex from '@/components/HeroIndex'
 import HeroTitle from '@/components/HeroTitle'
+import MemoryComparison from '@/components/MemoryComparison'
 import { SITE_DESCRIPTION, SITE_EMAIL, SITE_TAGLINE, SITE_URL } from '@/lib/site'
+import { getArticle } from './articles/registry'
 
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
@@ -14,131 +16,74 @@ export const metadata: Metadata = {
 }
 
 export default function Home() {
+  const note = getArticle('verbatim-memory')
+
   return (
     <div className="home-page">
       <main id="main">
-        {/* Hero Section */}
         <section className="hero">
           <div className="hero-content">
-            <h1 className="hero-eyebrow fade-in">Tao An · AI researcher</h1>
+            <div className="hero-author">
+              <img src="/images/avatar-400.jpg" alt="" width={50} height={50} />
+              <div>
+                <strong>Tao An</strong>
+                <span>AI researcher and founder of FIM Labs</span>
+              </div>
+            </div>
             <HeroTitle />
-            <p className="hero-description fade-in" style={{ animationDelay: '1.0s' }}>
-              I study <strong>LLM memory</strong>, <strong>retrieval</strong>, and when AI
-              assistants should act. My research draws on a decade in tech and systems shipped
-              for legal and healthcare.
+            <p className="hero-description">
+              My research on memory and retrieval draws on AI systems I’ve built for legal
+              and healthcare teams.
             </p>
-            <p className="hero-links fade-in" style={{ animationDelay: '1.25s' }}>
-              <a href="/research">Research →</a>
-              <a href="/articles">Interactive notes →</a>
+            <p className="hero-links">
+              <a href="#explore">Compare results <span aria-hidden="true">↓</span></a>
+              <a href="#about">About me</a>
               <a href={`mailto:${SITE_EMAIL}`}>Email</a>
             </p>
           </div>
-          <div className="hero-visual fade-in" style={{ animationDelay: '0.5s' }}>
-            <HeroIndex />
-          </div>
+          <HeroIndex />
         </section>
 
-        {/* Explore */}
-        <section className="cards-section" id="explore">
-          <div className="home-explore-heading">
-            <h2 className="section-title">Explore the work</h2>
-          </div>
-          <div className="cards-grid cards-grid-4">
-            <a
-              href="/research"
-              className="card card-green fade-on-scroll"
-              aria-label="Research: papers and academic work"
-            >
-              <div className="card-icon">
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M18 12 L50 12 L62 24 L62 68 L18 68 Z" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <path d="M50 12 L50 24 L62 24" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <rect x="24" y="32" width="32" height="4" rx="1" fill="currentColor" />
-                  <rect x="24" y="42" width="32" height="4" rx="1" fill="currentColor" />
-                  <rect x="24" y="52" width="20" height="4" rx="1" fill="currentColor" />
-                </svg>
-              </div>
-              <span className="card-eyebrow">Academia</span>
-              <h3 className="card-title">Research →</h3>
-              <p className="card-subtitle">Papers on memory, retrieval, and when agents should act</p>
-            </a>
-
-            <a
-              href="/articles"
-              className="card card-amber fade-on-scroll"
-              aria-label="Articles: interactive research notes"
-            >
-              <div className="card-icon">
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect x="16" y="14" width="48" height="52" rx="3" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <path d="M28 28h24M28 38h24M28 48h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <circle cx="56" cy="54" r="10" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <path d="M56 50v8M52 54h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              </div>
-              <span className="card-eyebrow">Notes</span>
-              <h3 className="card-title">Articles →</h3>
-              <p className="card-subtitle">Research ideas explained through interactive figures</p>
-            </a>
-
-            <a
-              href="/building"
-              className="card card-purple fade-on-scroll"
-              aria-label="Building: products and deployments"
-            >
-              <div className="card-icon">
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M12 66 L68 66" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <rect x="20" y="50" width="40" height="14" rx="2" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <rect x="22" y="34" width="17" height="14" rx="2" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <rect x="41" y="34" width="17" height="14" rx="2" stroke="currentColor" strokeWidth="2" fill="none" />
-                  <rect x="31" y="18" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2" fill="none" />
-                </svg>
-              </div>
-              <span className="card-eyebrow">Industry</span>
-              <h3 className="card-title">Building →</h3>
-              <p className="card-subtitle">Products and AI systems built with FIM Labs</p>
-            </a>
-
-            <a
-              href="/opensource"
-              className="card card-beige fade-on-scroll"
-              aria-label="Open Source: courses and developer tools"
-            >
-              <div className="card-icon">
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M30 24 L16 40 L30 56" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  <path d="M50 24 L64 40 L50 56" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  <line x1="44" y1="20" x2="36" y2="60" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              </div>
-              <span className="card-eyebrow">Community</span>
-              <h3 className="card-title">Open Source&nbsp;→</h3>
-              <p className="card-subtitle">Open courses, developer tools, and upstream contributions</p>
+        <article className="memory-feature" id="explore" aria-labelledby="note-title">
+          <div>
+            <p className="memory-feature-label">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.65"
+                aria-hidden="true"
+              >
+                <path d="M2 7h5m5 0h10M2 17h11m5 0h4" />
+                <circle cx="9.5" cy="7" r="2.5" />
+                <circle cx="15.5" cy="17" r="2.5" />
+              </svg>
+              Interactive note
+            </p>
+            <h2 id="note-title">{note.title}</h2>
+            <p className="memory-feature-copy">
+              I kept the questions and the model fixed, then swapped the original conversation
+              excerpts for a graph of extracted facts.
+            </p>
+            <a href={`/articles/${note.slug}`}>
+              Read the full note <span aria-hidden="true">→</span>
             </a>
           </div>
-        </section>
-        {/* About Section */}
+          <MemoryComparison />
+        </article>
+
         <section className="about-section" id="about">
           <div className="about-container">
-            <div className="about-avatar fade-on-scroll">
-              <img
-                src="/images/avatar-400.jpg"
-                alt="Tao An"
-                className="avatar-img"
-                width={400}
-                height={400}
-                decoding="async"
-              />
-            </div>
-            <div className="about-content fade-on-scroll">
-              <h2 className="section-title">About Tao An</h2>
+            <h2 className="section-title">About Tao An</h2>
+            <div className="about-content">
               <p className="about-text">
-                Founder of{' '}
+                I founded{' '}
                 <a href="https://fim.ai" target="_blank" rel="noopener noreferrer">
                   <strong>FIM Labs Pte Ltd</strong>
                 </a>{' '}
-                (Singapore · Beijing), building{' '}
+                (Singapore · Beijing), where I build{' '}
                 <a href="https://github.com/fim-ai/fim-one" target="_blank" rel="noopener noreferrer">
                   <strong>FIM One</strong>
                 </a>
@@ -147,10 +92,16 @@ export default function Home() {
                 to production AI for government and enterprise clients.
               </p>
               <p className="about-text">
-                MS in Artificial Intelligence, Hawaii Pacific University (2026); admitted to the
-                Doctor of Artificial Intelligence program at Golden Gate University, starting
-                January 2027. Working in AI since 2021, with interests in memory architectures, knowledge graphs, and
+                I earned an MS in Artificial Intelligence at Hawaii Pacific University in 2026
+                and was admitted to the Doctor of Artificial Intelligence program at Golden Gate
+                University starting in January 2027. I’ve spent a decade in tech, working in AI since 2021.
+                My research interests include memory architectures, knowledge graphs, and
                 intervention timing for always-on assistants.
+              </p>
+              <p className="hero-links">
+                <a href="/articles">All notes</a>
+                <a href="/building">Building</a>
+                <a href="/opensource">Open source</a>
               </p>
             </div>
           </div>

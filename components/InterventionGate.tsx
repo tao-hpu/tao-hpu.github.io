@@ -15,8 +15,8 @@ import { useState } from 'react'
  */
 
 const PRESETS = [
-  { label: 'PRISM, cautious (1:4)', fa: 1, fn: 4 },
-  { label: 'PRISM, eager (1.2:1)', fa: 1.2, fn: 1 },
+  { label: 'PRISM 1:4', fa: 1, fn: 4 },
+  { label: 'PRISM 1.2:1', fa: 1.2, fn: 1 },
   { label: 'Symmetric (1:1)', fa: 1, fn: 1 },
 ] as const
 
@@ -31,11 +31,12 @@ export default function InterventionGate() {
 
   return (
     <figure className="mem-explorer">
-      <div className="mem-explorer-metrics">
+      <div className="mem-explorer-metrics" role="group" aria-label="Cost ratio of a false alarm to a missed intervention">
         {PRESETS.map((p, i) => (
           <button
             key={p.label}
             type="button"
+            aria-pressed={preset === i}
             className={`mem-metric${preset === i ? ' on' : ''}`}
             onClick={() => setPreset(i)}
           >
@@ -80,7 +81,7 @@ export default function InterventionGate() {
       </label>
 
       <div className="it-gate-track">
-        <span className="it-gate-fill" style={{ width: `${accept * 100}%` }} />
+        <span className="it-gate-fill" style={{ transform: `scaleX(${accept})` }} />
         <span className="it-gate-tau" style={{ left: `${tau * 100}%` }}>
           <em>&tau; {tau.toFixed(2)}</em>
         </span>

@@ -56,22 +56,20 @@ export default function ArticleLayout({
         <article className="article-container">
           <header className="article-header">
             <p className="article-breadcrumb">
-              <a href="/articles">Articles</a>
+              <a href="/articles"><span aria-hidden="true">←</span> Articles</a>
             </p>
             <h1 className="article-title">{a.title}</h1>
             <p className="article-byline">
-              Tao An · <time dateTime={a.date}>{formatDate(a.date)}</time>
+              <span>Tao An</span>
+              <time dateTime={a.date}>{formatDate(a.date)}</time>
               {a.updated && (
-                <>
-                  {' '}
-                  · updated <time dateTime={a.updated}>{formatDate(a.updated)}</time>
-                </>
+                <span>Updated <time dateTime={a.updated}>{formatDate(a.updated)}</time></span>
               )}
-              {minutes > 0 && <> · {minutes} min read</>}
+              {minutes > 0 && <span>{minutes} min read</span>}
             </p>
             {a.relatedPaper && (
               <p className="article-related">
-                Companion paper:{' '}
+                <span>Companion paper</span>{' '}
                 <a
                   href={a.relatedPaper.href}
                   target={a.relatedPaper.href.startsWith('http') ? '_blank' : undefined}
@@ -96,19 +94,19 @@ export default function ArticleLayout({
 
           <section className="article-cite">
             <div className="article-cite-header">
-              <h2>Citation</h2>
+              <h2 id="cite-note">Citation</h2>
               <CopyBibtex bibtex={bibtex} />
             </div>
             {a.paperDoi && (
               <p>
-                Citing the research rather than this note? Cite the paper:{' '}
+                Cite the research paper with DOI{' '}
                 <a href={doiUrl(a.paperDoi)} target="_blank" rel="noopener noreferrer">
                   {a.paperDoi}
                 </a>
-                . That DOI always resolves to the current version.
+                . It points to the latest version.
               </p>
             )}
-            <p>If you refer to this note, please cite it as:</p>
+            <p>Use this BibTeX entry to cite the note.</p>
             <pre className="bibtex-pre">{bibtex}</pre>
           </section>
         </article>

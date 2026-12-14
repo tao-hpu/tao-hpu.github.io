@@ -1,257 +1,216 @@
 import type { Metadata } from 'next'
-import type { CSSProperties } from 'react'
+import SectionHeader from '@/components/SectionHeader'
+import styles from './building.module.css'
 
 export const metadata: Metadata = {
   title: 'Building',
   alternates: { canonical: '/building' },
   description:
-    'Products and deployments by Tao An and FIM Labs: FIM One (source-available enterprise agent platform), Zico contract management, research tools, and AI systems for government, legal, and healthcare clients.',
+    'Tao An and FIM Labs build FIM One, a source-available enterprise agent platform, Zico for contracts, research tools, and AI systems for public institutions.',
   openGraph: {
     title: 'Building · Tao An',
-    description: 'FIM product family and selected production deployments.',
+    description: 'FIM products and selected production deployments.',
     url: 'https://tao-hpu.github.io/building',
   },
 }
 
-// role: how FIM Labs was involved, one vocabulary for every row. Left out
-// where the engagement type is not on record.
-const DEPLOYMENTS: { client: string; role?: string; title: string; summary: string }[] = [
+const PRODUCTS = [
   {
-    client: 'Tsinghua',
+    name: 'Zico',
+    href: 'https://zico.fim.ai/',
+    category: 'Contracts · 中文',
+    description:
+      'Draft, negotiate and archive contracts on your own servers. Run AI risk reviews and route approvals through your office software.',
+  },
+  {
+    name: 'Aha.',
+    href: 'https://aha.fim.ai',
+    category: 'Reading · 中文',
+    description:
+      'Paste an arXiv link to read the paper alongside a plain-language explanation. Free to use.',
+  },
+  {
+    name: 'Cito',
+    href: 'https://cito.fim.ai',
+    category: 'Literature search',
+    description:
+      'Start with one paper. Cito uses SPECTER2 embeddings to find related work in Semantic Scholar.',
+  },
+  {
+    name: 'Hido',
+    href: 'https://hido.fim.ai',
+    category: 'Peer review',
+    description:
+      'Share an anonymized copy of a GitHub repository for double-blind review. Reviewers can browse, download or clone it without signing in.',
+  },
+]
+
+// Omit the role where the terms of the engagement are undocumented.
+const DEPLOYMENTS = [
+  {
+    client: 'Tsinghua University',
     role: 'Direct',
-    title: 'AI Writing Platform, Tsinghua University',
-    summary:
-      'Real-time text analysis, grammar and logic feedback, AI-assisted drafting, and teacher-assisted grading for students.',
+    title: 'AI writing platform',
+    summary: 'Students get feedback on grammar and logic as they write. Teachers get help with grading.',
   },
   {
     client: 'Government',
     role: 'Self-built',
-    title: 'Regulatory-Document & Legal-Aid Review Systems',
-    summary:
-      'Custom model plus RAG for government legal review; review cycles went from weeks to hours, with over 60% less manual work.',
+    title: 'Regulatory document and legal aid review',
+    summary: 'A custom model with retrieval cut review time from weeks to hours and reduced manual work by over 60%.',
   },
   {
-    client: 'Customs',
+    client: 'China Customs',
     role: 'Subcontractor',
-    title: 'Trade-Index Analytics & AI Species-Nomenclature Database',
-    summary:
-      'Big-data monitoring of technical-trade trends and AI species identification for import compliance, on a China Customs platform.',
+    title: 'Trade analytics and species identification',
+    summary: 'One tool tracks trade indices. Another uses AI to identify species for import checks.',
   },
   {
-    client: 'PUMCH',
+    client: 'Peking Union Medical College Hospital',
     role: 'Application layer',
-    title: 'Gynecology Medical Knowledge Graph',
-    summary:
-      'Structured gynecology knowledge graph for clinical decision support, deployed in a Peking Union Medical College Hospital project.',
+    title: 'Gynecology knowledge graph',
+    summary: 'The graph organizes clinical knowledge to support treatment decisions.',
   },
   {
-    client: 'PUMCH',
+    client: 'Peking Union Medical College Hospital',
     role: 'Application layer',
-    title: 'POP Surgical-Approach Recommendation System',
-    summary:
-      'Surgical-approach recommendation for pelvic-organ-prolapse (POP) management, deployed in a Peking Union Medical College Hospital project.',
+    title: 'Pelvic organ prolapse surgery',
+    summary: 'A decision support tool recommends surgical approaches.',
   },
   {
-    client: 'Ditan',
+    client: 'Beijing Ditan Hospital',
     role: 'Co-built',
-    title: 'Atlas: Specialty Follow-Up-Care Platform',
-    summary:
-      'Patient follow-up and care management for specialty departments, built and deployed with Beijing Ditan Hospital.',
+    title: 'Atlas follow-up care platform',
+    summary: 'Specialty departments use Atlas to coordinate patient care between visits.',
   },
   {
-    client: 'Ditan',
+    client: 'Beijing Ditan Hospital',
     role: 'Pro bono',
-    title: 'HIV Drug-Interaction Reference',
-    summary:
-      'Drug-drug interaction lookup for HIV therapy with Beijing Ditan Hospital / WHO Collaborating Centre.',
+    title: 'HIV drug interaction reference',
+    summary: 'A lookup tool for interactions between HIV medications, built with the WHO Collaborating Centre.',
   },
   {
-    client: 'Peking Univ.',
-    title: 'Quantitative-Paleontology Platform',
-    summary: 'Quantitative-analysis and teaching platform for paleontology.',
+    client: 'Peking University',
+    title: 'Quantitative paleontology',
+    summary: 'A platform for analyzing paleontological data and teaching quantitative methods.',
   },
 ]
+
+const SCREENSHOT = '/images/fim-one-dag-planner.png'
 
 export default function Building() {
   return (
     <div className="subpage building-page">
       <main className="page-building" id="main">
-        {/* Hero Section */}
-        <section className="hero hero-solo">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              <strong>
-                <span className="word-fade underline" style={{ '--i': 0 } as CSSProperties}>
-                  Building.
-                </span>
-              </strong>
-            </h1>
-            <p className="hero-description fade-in" style={{ animationDelay: '0.6s' }}>
-              Founder of{' '}
-              <a href="https://fim.ai" target="_blank" rel="noopener noreferrer">
-                <strong>FIM&nbsp;Labs</strong>
-              </a>{' '}
-              (&#127480;&#127468;&nbsp;Singapore · &#127464;&#127475;&nbsp;Beijing).{' '}
-              <strong>Products and deployments</strong> for government, legal, healthcare, and
-              academic institutions. Courses, coding utilities, and upstream contributions are on{' '}
-              <a href="/opensource">
-                <strong>Open Source</strong>
-              </a>
-              .
-            </p>
+        <SectionHeader
+          title="Building"
+          links={[
+            { href: '#flagship', label: 'FIM One' },
+            { href: '#products', label: 'Products' },
+            { href: '#deployments', label: 'Deployments' },
+            { href: '#media', label: 'Featured in' },
+          ]}
+        >
+          I founded <a href="https://fim.ai" target="_blank" rel="noopener noreferrer">FIM Labs</a>{' '}
+          (Singapore · Beijing). We build AI tools for law, government, healthcare and research.
+        </SectionHeader>
 
-            <nav className="section-jump-links" aria-label="On this page">
-              <a href="#flagship">FIM One</a>
-              <a href="#products">Products</a>
-              <a href="#deployments">Deployments</a>
-              <a href="#media">Featured in</a>
-            </nav>
-          </div>
-        </section>
-
-        {/* Flagship */}
-        <section className="featured-project-section" id="flagship">
-          <h2 className="section-title-small fade-on-scroll">Flagship product</h2>
-          <a
-            href="https://github.com/fim-ai/fim-one/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="featured-project-box fade-on-scroll"
-          >
-            <div className="featured-project-content">
-              <div className="featured-project-header">
-                <span className="featured-project-badge">Source-available</span>
-              </div>
-              <h3 className="featured-project-name">FIM One</h3>
-              <p className="featured-project-desc">
-                Self-hosted, model-agnostic enterprise agent platform that connects agents to the
-                systems a company already runs (ERP, CRM, OA, databases, Feishu, WeCom, Slack)
-                without changing that infrastructure. DAG planning, ReAct reasoning, a RAG pipeline,
-                a visual workflow editor, and MCP support. Released under the FIM One Source
-                Available License: the code is public and can be self-hosted; it is not an
-                OSI-approved open-source license.
+        <div className="section-shell">
+          <section id="flagship" className={styles.flagship}>
+            <div>
+              <p className={styles.eyebrow}>Source-available · Self-hosted</p>
+              <h2>FIM One</h2>
+              <p className={styles.intro}>
+                FIM One connects AI agents to a company’s existing databases, business software
+                and chat tools. Teams choose their own models and build workflows in a visual editor.
               </p>
-              <div className="featured-project-tags">
-                <span className="project-tag">Agent Runtime</span>
-                <span className="project-tag">Enterprise AI</span>
-                <span className="project-tag">RAG Pipeline</span>
-                <span className="project-tag">China + Global Stack</span>
-              </div>
-              <span className="featured-project-cta">View on GitHub &rarr;</span>
+              <a
+                className={styles.link}
+                href="https://github.com/fim-ai/fim-one/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <p className={styles.license}>
+                The FIM One Source Available License does not have OSI approval.
+              </p>
             </div>
-          </a>
-        </section>
-
-        {/* Product family */}
-        <section className="publications-section" id="products">
-          <h2 className="section-title-small fade-on-scroll">FIM Product Family</h2>
-          <div className="publication-simple-list fade-on-scroll">
-            <a
-              href="https://zico.fim.ai/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="publication-simple-item"
-            >
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Legal</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-              </div>
-              <div className="publication-simple-body">
-                <span className="publication-simple-title">Zico ↗</span>
-                <p className="publication-simple-tldr">Self-hosted contract-lifecycle management: drafting, AI risk review, negotiation, approval, and archiving, integrated with Feishu, WeCom, DingTalk, or an existing OA system.</p>
-              </div>
+            <a className={styles.preview} href={SCREENSHOT} target="_blank" rel="noopener noreferrer">
+              <figure>
+                <img
+                  src={SCREENSHOT}
+                  width={2800}
+                  height={1626}
+                  alt="FIM One execution plan showing three parallel lookups feeding a single comparison step."
+                />
+                <figcaption>
+                  The agent looks up Python, Rust and Go in parallel, then compares them.
+                  <span>View full size <span aria-hidden="true">↗</span></span>
+                </figcaption>
+              </figure>
             </a>
+          </section>
 
+          <section id="products" className={styles.section}>
+            <header className={styles.heading}>
+              <h2>Other products</h2>
+              <a className={styles.link} href="/opensource">
+                Open source <span aria-hidden="true">→</span>
+              </a>
+            </header>
+            <ul className={styles.products}>
+              {PRODUCTS.map((product) => (
+                <li key={product.name}>
+                  <a href={product.href} target="_blank" rel="noopener noreferrer">
+                    <span className={styles.category}>{product.category}</span>
+                    <h3>{product.name} <span aria-hidden="true">↗</span></h3>
+                    <p>{product.description}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="deployments" className={styles.section}>
+            <h2 id="deployments-heading">Selected deployments</h2>
+            <table className={styles.deployments} aria-labelledby="deployments-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Institution</th>
+                  <th scope="col">Project</th>
+                  <th scope="col">FIM’s role</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DEPLOYMENTS.map((project) => (
+                  <tr key={project.title}>
+                    <td>{project.client}</td>
+                    <th scope="row">
+                      {project.title}
+                      <p>{project.summary}</p>
+                    </th>
+                    <td>{project.role}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          <section id="media" className={styles.section}>
+            <h2>Featured in</h2>
             <a
-              href="https://aha.fim.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="publication-simple-item"
-            >
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Reading</span>
-                <span className="venue-badge venue-badge-secondary">中文 · Chinese</span>
-              </div>
-              <div className="publication-simple-body">
-                <span className="publication-simple-title">Aha. ↗</span>
-                <p className="publication-simple-tldr">Paste an arXiv link and read the paper side by side with a plain-language explanation. Free to use.</p>
-              </div>
-            </a>
-
-            <a
-              href="https://cito.fim.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="publication-simple-item"
-            >
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Search</span>
-              </div>
-              <div className="publication-simple-body">
-                <span className="publication-simple-title">Cito ↗</span>
-                <p className="publication-simple-tldr">Semantic search over academic papers: start from a landmark paper and pull the neighborhood around it by meaning, not keywords. Runs over Semantic Scholar with SPECTER2 embeddings.</p>
-              </div>
-            </a>
-
-            <a
-              href="https://hido.fim.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="publication-simple-item"
-            >
-              <div className="publication-simple-meta">
-                <span className="venue-badge">Peer review</span>
-              </div>
-              <div className="publication-simple-body">
-                <span className="publication-simple-title">Hido ↗</span>
-                <p className="publication-simple-tldr">Anonymous code hosting for double-blind peer review. Hand over a GitHub repo; reviewers get a no-login link to browse, download, and clone an identity-stripped mirror. One anonymization pipeline, prerendered for static serving.</p>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        {/* Selected Deployments */}
-        <section className="publications-section" id="deployments">
-          <h2 className="section-title-small fade-on-scroll">Selected Deployments</h2>
-          <div className="publication-simple-list fade-on-scroll">
-            {DEPLOYMENTS.map((d) => (
-              <div className="publication-simple-item" key={d.title}>
-                <div className="publication-simple-meta">
-                  <span className="venue-badge">{d.client}</span>
-                  {d.role && <span className="venue-badge venue-badge-secondary">{d.role}</span>}
-                </div>
-                <div className="publication-simple-body">
-                  <span className="publication-simple-title">{d.title}</span>
-                  <p className="publication-simple-tldr">{d.summary}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Featured In Section */}
-        <section className="featured-section" id="media">
-          <h2 className="section-title-small fade-on-scroll">Featured In</h2>
-          <div className="featured-list fade-on-scroll">
-            <a
+              className={styles.interview}
               href="https://medium.com/@sanjays_8381/if-i-had-to-launch-ai-in-2026-id-start-here-expert-interview-ca62024f2ae8"
               target="_blank"
               rel="noopener noreferrer"
-              className="featured-item"
             >
-              <div className="featured-content">
-                <span className="featured-source">Medium &middot; Sanjay Singhania</span>
-                <h3 className="featured-title">The Truth About AI Right Now: An Expert Interview Without the Hype</h3>
-                <p className="featured-excerpt">
-                  &ldquo;If I had to launch AI in 2026, I&rsquo;d start here&rdquo;: what works in real deployments,
-                  where AI creates measurable value today, and common technical decisions that go wrong.
-                </p>
-                <span className="featured-date">January 2026</span>
-              </div>
+              <span>Medium · Sanjay Singhania</span>
+              <h3>The Truth About AI Right Now: An Expert Interview Without the Hype <span aria-hidden="true">↗</span></h3>
+              <time dateTime="2026-01">January 2026</time>
             </a>
-          </div>
-        </section>
-
+          </section>
+        </div>
       </main>
     </div>
   )

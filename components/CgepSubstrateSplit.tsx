@@ -65,7 +65,7 @@ export default function CgepSubstrateSplit() {
             <span className="cgep-track" aria-hidden="true">
               <span
                 className={`cgep-fill ${r.strong ? 'mem-bar-chunks' : 'mem-bar-artifacts'}`}
-                style={{ width: `${r.value * 100}%` }}
+                style={{ transform: `scaleX(${r.value})` }}
               />
             </span>
             <span className="cgep-value">{r.value.toFixed(3)}</span>

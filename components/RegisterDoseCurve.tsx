@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import FigureBar from './FigureBar'
 
 /**
  * Language-register write on Qwen3-4B: shift the residual along a language
@@ -59,10 +60,7 @@ export default function RegisterDoseCurve() {
           return (
             <div className="mem-bar-row" key={r.key}>
               <span className="mem-bar-label">{r.label}</span>
-              <span className="mem-bar-track">
-                <span className={`mem-bar mem-bar-${r.kind}`} style={{ width: `${(v / 100) * 80}%` }} />
-                <span className="mem-bar-value">{v.toFixed(1)}%</span>
-              </span>
+              <FigureBar kind={r.kind} fraction={v / 100}>{v.toFixed(1)}%</FigureBar>
             </div>
           )
         })}

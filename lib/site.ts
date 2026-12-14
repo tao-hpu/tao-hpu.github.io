@@ -2,8 +2,11 @@
 export const SITE_URL = 'https://tao-hpu.github.io'
 export const SITE_NAME = 'Tao An'
 export const SITE_EMAIL = 'tony@fim.ai'
-export const SITE_TAGLINE =
-  'How production LLMs remember and when to act.'
+export const SITE_QUESTIONS = [
+  { lead: 'How do LLMs', verb: 'remember' },
+  { lead: 'When should they', verb: 'act' },
+]
+export const SITE_TAGLINE = SITE_QUESTIONS.map(({ lead, verb }) => `${lead} ${verb}?`).join(' ')
 export const SITE_DESCRIPTION =
   'Tao An: AI researcher (MS in AI, Hawaii Pacific University, 2026). LLM memory, retrieval-augmented generation, and intervention timing for always-on assistants, grounded in production systems for legal and healthcare.'
 export const SITE_KEYWORDS =

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 /**
  * Share of errors landing on a given option, against the null each design
@@ -129,8 +129,8 @@ export default function ImportArtifacts({ artifact }: { artifact: 'null' | 'cue'
                 {r.sub && <span className="stair-chance-n">{r.sub}</span>}
               </span>
               <span className="imp-track" aria-hidden="true">
-                <span className="imp-fill" style={{ width: `${share * 100}%` }} />
-                <span className="imp-null" style={{ left: `${r.nullShare * 100}%` }} />
+                <span className="imp-fill" style={{ transform: `scaleX(${share})` }} />
+                <span className="imp-null" style={{ '--null-share': r.nullShare } as CSSProperties} />
               </span>
               <span className="imp-value">
                 {pct(r.k, r.n)}%

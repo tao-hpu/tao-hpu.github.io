@@ -1,24 +1,32 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 export default function CopyBibtex({ bibtex }: { bibtex: string }) {
-  const [copied, setCopied] = useState(false)
+  const [label, setLabel] = useState('Copy BibTeX')
+  const timer = useRef<number | undefined>(undefined)
 
   async function onCopy() {
     try {
       await navigator.clipboard.writeText(bibtex)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      setLabel('Copied')
     } catch {
-      // Fallback: select the pre if clipboard is blocked
-      setCopied(false)
+      const entry = document.querySelector('.article-cite .bibtex-pre')
+      const selection = window.getSelection()
+      if (entry && selection) {
+        selection.selectAllChildren(entry)
+        setLabel('Text selected')
+      } else {
+        setLabel('Copy manually')
+      }
     }
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setLabel('Copy BibTeX'), 2000)
   }
 
   return (
-    <button type="button" className="copy-bibtex-btn" onClick={onCopy}>
-      {copied ? 'Copied' : 'Copy BibTeX'}
+    <button type="button" className="copy-bibtex-btn" onClick={onCopy} aria-live="polite">
+      {label}
     </button>
   )
 }
